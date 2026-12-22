@@ -46,9 +46,10 @@ code,pre,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .peg svg{display:block;width:min(100%,236px);margin:auto;overflow:visible}
 .peg .sh{fill:var(--wall2);transform:translate(10px,9px)}
 .peg h3{font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
-.lampbtn{display:block;width:100%;padding:0;border-radius:var(--r)}
-.glass{fill:var(--glass);transition:fill .5s}.flame{fill:var(--fire);transition:fill .5s}.heart{fill:var(--heart);transition:fill .5s}
-.lampbtn .ro-glow::before{inset:0 -45% -10%}
+.sunbtn{display:block;width:100%;padding:0;border-radius:var(--r)}
+.face{fill:var(--face)}.rays{transform-origin:100px 152px;transform:rotate(var(--turn)) scale(var(--grow))}.eyes{transform-origin:100px 147px;transform:scaleY(var(--open))}.shut{opacity:calc(1 - var(--open))}
+@media(prefers-reduced-motion:no-preference){.rays{transition:transform 1s cubic-bezier(.3,1.5,.5,1)}.rays g,.face{transition:fill .5s}.eyes,.shut{transition:.25s .3s}}
+.sunbtn .ro-glow::before{inset:0 -45% -10%}
 .pend{transform-origin:100px 124px;animation:pend 1.6s ease-in-out infinite alternate}@keyframes pend{from{transform:rotate(5deg)}to{transform:rotate(-5deg)}}
 .small{font-size:.94rem;line-height:1.45}
 .get{display:inline-flex;align-items:center;min-height:44px;padding:0 .95rem;background:var(--ink);color:var(--wall);font-size:.92rem;font-weight:600}
@@ -216,7 +217,7 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 <button type="button" class="cmd r px5 an-fx" data-copy="{{install}}"><span class="sr">Copy: </span><span>{{install}}</span>{{copyicon}}</button></div>
 <ul class="gr g3 c2 md">
 <li><a class="ro-line" href="https://minim.herton.work/">minim</a></li><li><a class="ro-line" href="https://sscss.herton.work/">sscss</a></li>
-<li><a class="ro-line" href="https://server.herton.work/">server</a></li><li><a class="ro-line" href="{{repo}}">GitHub</a></li></ul>
+<li><a class="ro-line" href="https://server.herton.work/">solos</a></li><li><a class="ro-line" href="{{repo}}">GitHub</a></li></ul>
 </div>
 <p class="wrap mx small pb7" style="max-width:none">Designed and built by <a href="https://github.com/hertonwork">Herton Fontineli</a>. <a href="{{repo}}">Open source</a>.</p>
 <p class="giant ro-letters" aria-hidden="true">{{letters}}</p>

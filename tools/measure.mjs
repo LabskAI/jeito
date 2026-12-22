@@ -1,11 +1,11 @@
 // node tools/measure.mjs [runs]     needs `lighthouse` on the path and CHROME_PATH, plus a folder of variant assets
-// Builds this page and the same page with one common habit added, serves each with the server, runs Lighthouse on each
+// Builds this page and the same page with one common habit added, serves each with solos, runs Lighthouse on each
 // and keeps the middle run in measured.json, which the page prints.
 import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { tmpdir } from 'node:os';
-import { createServer } from '../vendor/server/simple-server.js';
+import { createServer } from '../vendor/solos/solos.js';
 
 const root = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 const times = Number(process.argv[2] || 3), assets = process.env.ASSETS, only = process.env.ONLY?.split(',');

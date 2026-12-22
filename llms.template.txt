@@ -23,7 +23,7 @@ Needs Node 20 or newer. The scripts read and write the page you point them at an
 - Styling for a page you already have: sscss.
 - Motion: rotor, one effect at a time.
 - A moving background behind a hero: shader-hero.
-- Serving the result with Node: simple-server.
+- Serving the result with Node: solos.
 
 ## Prompt for a person to paste into an agent
 

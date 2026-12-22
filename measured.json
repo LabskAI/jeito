@@ -7,11 +7,11 @@
         "best-practices": 100,
         "seo": 100
       },
-      "kb": 17.6,
+      "kb": 17.8,
       "requests": 1,
-      "lcp": "0.9",
+      "lcp": "0.8",
       "cls": "0",
-      "tbt": 3,
+      "tbt": 38,
       "failed": []
     },
     "fonts": {
@@ -21,16 +21,16 @@
         "best-practices": 100,
         "seo": 100
       },
-      "kb": 117,
+      "kb": 116.9,
       "requests": 6,
       "lcp": "0.9",
       "cls": "0.022",
-      "tbt": 45,
+      "tbt": 0,
       "failed": []
     },
     "framework": {
       "scores": {
-        "performance": 97,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
@@ -39,12 +39,12 @@
       "requests": 2,
       "lcp": "0.8",
       "cls": "0",
-      "tbt": 195,
+      "tbt": 122,
       "failed": []
     },
     "photo": {
       "scores": {
-        "performance": 74,
+        "performance": 75,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
@@ -53,7 +53,7 @@
       "requests": 2,
       "lcp": "11.4",
       "cls": "0",
-      "tbt": 134,
+      "tbt": 16,
       "failed": []
     },
     "grey": {
@@ -65,9 +65,9 @@
       },
       "kb": 17.8,
       "requests": 1,
-      "lcp": "0.8",
+      "lcp": "0.9",
       "cls": "0",
-      "tbt": 37,
+      "tbt": 0,
       "failed": [
         "color-contrast"
       ]
@@ -76,7 +76,7 @@
   "build": {
     "sscss": "sscss: 2269 B of CSS",
     "rotor": "rotor: 21 effects, 6743 B",
-    "html": 63521
+    "html": 66534
   },
   "version": "13.9.1",
   "desktop": {
@@ -86,9 +86,9 @@
       "best-practices": 100,
       "seo": 100
     },
-    "kb": 17.6,
+    "kb": 17.8,
     "requests": 1,
-    "lcp": "0.2",
+    "lcp": "0.3",
     "cls": "0",
     "tbt": 0,
     "failed": []

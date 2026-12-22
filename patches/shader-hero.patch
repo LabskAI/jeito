@@ -1,0 +1,22 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -9,6 +9,10 @@
+   dark mode follows. Use this when a page wants the look of sites with a video or canvas background (ocean, waves,
+   aurora, silk, smoke, marble, light trails, a grid floor) but must stay fast, build-free and score 100 on PageSpeed — on minim/sscss pages or any
+   HTML page. Not for interactive 3D, games or anything that needs a library.
++license: MPL-2.0
++metadata:
++  author: Herton Fontineli
++  source: https://github.com/hertonwork/minim
+ ---
+ 
+ # Shader hero
+@@ -92,7 +96,7 @@
+    source otherwise. Re-run after editing the scene; it replaces its earlier copy. From a build script:
+    `import { assemble } from '<skill>/scripts/inline.mjs'` and put `await assemble('ocean')` into the page.
+ 
+-5. **Check.** Run the minim-page checker's Lighthouse pass (`check.mjs page.html --lighthouse`): expect 100s, and
++5. **Check.** Serve the page with the minim-page checker (`check.mjs page.html --serve`) and run Lighthouse on it: expect 100s, and
+    **requests 1** — a scene must not load anything. Then open the page with `#ocean` (or the scene's hash) in a
+    browser that has a GPU and look at it in both color schemes; the shader is off in headless screenshots without
+    the hash.

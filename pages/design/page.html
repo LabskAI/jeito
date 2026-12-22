@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2b430" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0c2b2e" media="(prefers-color-scheme:dark)">
+<title>{{brand}}: design skills for coding agents</title>
+<meta name="description" content="Five open source skills that teach a coding agent to build pages people enjoy and can use: one file, no framework, no web fonts, motion included.">
+<link rel="canonical" href="{{url}}">
+<meta property="og:title" content="{{brand}}: design skills for coding agents">
+<meta property="og:description" content="Beautiful pages, built to be used. Five open source skills by Herton Fontineli.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2b430'/%3E%3Cpath d='M0 14h64v12H0z' fill='%230f5a5e'/%3E%3Ccircle cx='32' cy='20' r='9' fill='%23b5301b'/%3E%3Cpath d='M25 34h14v22H25z' fill='%230c2b2e'/%3E%3C/svg%3E">
+<!--sscss-->
+<style>
+:root{{{light}};--r:10px;--wood:#8a4f24;--wood2:#623515;--red:#b5301b;--red2:#8b2110;--straw2:#ecd28a;--straw3:#a67c25;--brass:#f2b430}
+@media(prefers-color-scheme:dark){:root{{{dark}}}}
+@media(prefers-color-scheme:light){:root:has(.flip){{{dark}}}}
+@media(prefers-color-scheme:dark){:root:has(.flip){{{light}}}}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;overflow-x:clip}
+body{font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.045em;line-height:.94;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(3rem,7.4vw,6.6rem)}h2{font-size:clamp(2.3rem,5vw,4.4rem)}
+p{max-width:62ch}ul{list-style:none;margin:0;padding:0}
+a{color:inherit;text-underline-offset:.18em}
+button{font:inherit;color:inherit;cursor:pointer;background:none}
+code,pre,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wrap{width:min(1240px,100% - 2*clamp(18px,4vw,40px))}
+.sec{padding-block:clamp(72px,10vw,150px)}
+.wall{background:var(--wall)}.field{background:var(--field);color:#fff}
+.lead{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5}
+.ro-nav[data-tone=wall]{--ro-nav:var(--wall)}body{timeline-scope:--ro-flood}@supports(animation-timeline:view()){.ro-nav[data-tone=dusk]{--ro-nav:#0000;animation:nav-dusk linear both;animation-timeline:--ro-flood;animation-range:contain 0% contain 75%}}@keyframes nav-dusk{0%,52%{color:var(--ink)}56%,to{color:var(--duskink)}}
+.ro-nav[data-tone=field]{--ro-nav:var(--field);--ro-nav-ink:#fff}
+.brand{font-weight:800;font-size:1.35rem;letter-spacing:-.04em}
+.cmd{display:inline-flex;gap:.9rem;align-items:center;font-size:.95rem;background:var(--ink);color:var(--wall);min-height:52px;text-align:left}
+.cmd svg{display:block}
+/* the rail */
+.rail{position:relative;padding-top:0}
+.rail::before{content:"";position:absolute;inset:0 0 auto;height:34px;background:linear-gradient(var(--rail) 82%,var(--rail2) 0);box-shadow:0 7px 0 var(--wall2)}
+.pegs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,28px);position:relative}
+.peg{position:relative;padding-top:15px}
+.peg::before{content:"";position:absolute;left:50%;top:4px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff6 0 18%,#0000 20%),var(--red);box-shadow:4px 5px 0 var(--rail2);z-index:1}
+.peg svg{display:block;width:min(100%,236px);margin:auto;overflow:visible}
+.peg .sh{fill:var(--wall2);transform:translate(10px,9px)}
+.peg h3{font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
+.lampbtn{display:block;width:100%;padding:0;border-radius:var(--r)}
+.glass{fill:var(--glass);transition:fill .5s}.flame{fill:var(--fire);transition:fill .5s}.heart{fill:var(--heart);transition:fill .5s}
+.lampbtn .ro-glow::before{inset:0 -45% -10%}
+.pend{transform-origin:100px 124px;animation:pend 1.6s ease-in-out infinite alternate}@keyframes pend{from{transform:rotate(5deg)}to{transform:rotate(-5deg)}}
+.small{font-size:.94rem;line-height:1.45}
+.get{display:inline-flex;align-items:center;min-height:44px;padding:0 .95rem;background:var(--ink);color:var(--wall);font-size:.92rem;font-weight:600}
+/* the motion bench */
+.bench{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{position:relative;display:flex;flex-direction:column;background:var(--sf);border-radius:var(--r);cursor:pointer;transition:background .2s,color .2s}
+.tile:has(:checked){background:var(--field);color:#fff}
+.tile input{position:absolute;right:12px;top:12px;width:22px;height:22px;margin:0;accent-color:#f2b430;z-index:2}
+.tile:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}.tile input:focus-visible{outline:0}
+.stage{height:118px;display:grid;place-items:center;overflow:clip;padding:14px;--acc:var(--red);--ink:currentColor}
+.tile:has(:checked) .stage{--acc:var(--wall)}
+.tile small{display:block;font-size:.86rem;line-height:1.35}
+.stage .big{font-weight:800;font-size:1.5rem;letter-spacing:-.04em;line-height:1}
+.sq{background:currentColor;border-radius:5px}
+.cols{display:flex;gap:5px;align-items:flex-end;height:66px}.cols i{width:15px;background:currentColor;border-radius:3px 3px 0 0}.cols i:nth-child(4){background:var(--acc)}
+.total{font-size:clamp(3rem,6vw,5rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.track{height:14px;border-radius:99px;overflow:clip;background:var(--sf2)}
+@media(max-width:767px),(min-width:1024px){.tile:last-child{grid-column:1/-1;flex-direction:row;align-items:center}.tile:last-child .stage{width:210px}.tile:last-child .px4{padding:0 1rem}}
+@media(min-width:768px){.bench{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:5fr 7fr}}
+@media(min-width:1024px){.bench{grid-template-columns:repeat(4,minmax(0,1fr))}.side{position:sticky;top:5.5rem;align-self:start}.benchwrap{grid-template-columns:minmax(0,4fr) minmax(0,9fr)}.head{grid-template-columns:minmax(0,8fr) minmax(0,5fr);align-items:end}}
+/* the measured runs */
+.weight{font-size:clamp(2.6rem,5vw,4.2rem);font-weight:800;letter-spacing:-.05em;line-height:1}.runs{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-radius:calc(var(--r) + 6px);background:#0a4447;--ro-pill:#fff}
+.runs label{padding:.6rem 1rem;min-height:44px;font-weight:600;cursor:pointer;transition:color .3s}.runs label:has(:checked){color:#0c2b2e}
+.runs label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.runs input{position:absolute;opacity:0;pointer-events:none}
+.report{background:#fff;color:#0c2b2e;border-radius:18px;padding:clamp(20px,3.4vw,48px)}
+.scores{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}.score{display:grid;grid-template-rows:200px auto;gap:12px}
+.score .col{display:flex;align-items:flex-end;background:#e8f0ee;border-radius:8px;overflow:clip}
+.score .col i{display:block;width:100%;background:#0f5a5e;border-radius:8px 8px 0 0}.score.low .col i{background:#b5301b}
+.score b{font-size:clamp(1.9rem,4.2vw,3.6rem);letter-spacing:-.05em;line-height:1}
+/* the bench window */
+.win{background:#0a2023;color:#fbf0d0;border-radius:18px;padding:clamp(18px,2.6vw,36px);box-shadow:14px 16px 0 var(--wall2)}
+.win .row{display:flex;gap:.9rem;align-items:center;min-height:44px}
+.win code{font-size:clamp(.8rem,1.2vw,.98rem);overflow-wrap:anywhere}
+.win .ro-type{overflow-wrap:normal;font-size:clamp(.62rem,2.75vw,1.12rem);color:#f2b430}
+.badge{display:inline-block;padding:.12rem .6rem;border-radius:6px;font-size:.86rem;font-weight:700}
+.bad{background:#b5301b;color:#fff}.good{background:#f2b430;color:#0c2b2e}
+.mark{width:22px;height:22px;flex:none;place-items:center;color:#f2b430}
+/* the prompt */
+.ask{background:var(--field);color:#fff}.ask pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(.84rem,1.1vw,.98rem);line-height:1.6}.ask .get{background:#f2b430;color:#0c2b2e}
+@media(min-width:1024px){.agentgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
+/* night falls */
+.dusk{height:210vh;--ro-from:var(--bg);--ro-to:var(--dusk,#0c2b2e);--ro-ink:var(--duskink,#fbf0d0)}
+.dusk>div{position:sticky;top:0;min-height:100vh;display:grid;align-content:center}
+.num{font-size:clamp(3.2rem,11vw,9.5rem);font-weight:800;letter-spacing:-.06em;line-height:.9}
+/* the drawers */
+.chest{background:#0a4447;border-radius:14px;padding:10px;gap:10px;align-items:start}
+details{background:var(--field);border-radius:8px;color:#fff}
+summary{list-style:none;cursor:pointer;padding:1.5rem 1.2rem 1.5rem 4.4rem;position:relative;font-weight:700;font-size:1.12rem;letter-spacing:-.01em;line-height:1.25;min-height:84px;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";position:absolute;left:1.2rem;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff9 0 16%,#0000 18%),#f2b430;box-shadow:3px 5px 0 #0a4447;transition:transform .3s}
+details[open] summary::before{transform:translateY(5px) scale(1.12)}
+details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e;border-radius:6px;max-width:none}
+@supports(interpolate-size:allow-keywords){details{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;transition:height .4s cubic-bezier(.2,.8,.2,1),content-visibility .4s allow-discrete}details[open]::details-content{height:auto}}
+.giant{font-weight:800;font-size:40vw;letter-spacing:-.04em;line-height:1.12;padding:0 0 .1em .06em;white-space:nowrap;margin:0;max-width:none;text-align:center}
+@media(max-width:767px){
+.peglist{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.pegs{grid-template-columns:repeat(5,66vw);width:max-content;padding-inline:18px;gap:22px}.peg{scroll-snap-align:center}
+.scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.score{grid-template-rows:96px auto}.chest{display:grid}}
+</style>
+<script type="application/json" data-state="app" data-root="root">{{state}}</script>
+</head>
+<body>
+<div id="root" data-class="flip:flip">
+<header class="ro-nav wall" data-tone="wall">
+<div class="wrap mx f ac g5 py4">
+<a href="#top" class="brand nu x">{{brand}}</a>
+<nav class="f ac g5 md nw" aria-label="Main"><a class="ro-line hd m-ib" href="#agent">For agents</a><a class="ro-line hd m-ib" href="#motion">Motion</a><a class="ro-line hd m-ib" href="#proof">Proof</a><a class="ro-line hd m-ib" href="#questions">Questions</a><a class="ro-line" href="{{repo}}">GitHub</a></nav>
+</div>
+</header>
+
+<main id="top">
+<section class="wall oh" data-tone="wall">
+<div class="wrap mx gr g6 head pt7 pb7">
+<h1 class="ro-words"><span>Beautiful</span> <span>pages,</span> <span>built</span> <span>to</span> <span>be</span> <span>used.</span></h1>
+<div class="sy5"><p class="lead">Five open source skills for coding agents. They hang here until yours needs one, and the page it builds is a single file that opens fast.</p>
+<button type="button" class="cmd r px5 an-fx" data-copy="{{install}}"><span class="sr">Copy: </span><span>{{install}}</span>{{copyicon}}</button>
+<p><a href="#agent" class="sb">Or hand your agent a prompt</a></p>
+<p class="small"><b lang="pt-BR">Jeito</b> (ZHAY-too) is Portuguese for a knack: the clever, practical way to get something done.</p></div>
+</div>
+<h2 class="sr">The skills</h2>
+<div class="rail pb9"><div class="peglist"><ul class="pegs wrap mx">{{pegs}}</ul></div></div>
+</section>
+
+<section class="sec" id="agent" data-tone="plain">
+<div class="wrap mx gr g7 agentgrid">
+<div class="sy5"><h2 class="ro-show">Hand this to your agent.</h2>
+<p class="lead ro-show">Paste it into the coding agent you already use. It reads the skills, tells you what they do, and waits for your word before it installs anything.</p>
+<ul class="sy3 small">
+<li><b>For any agent:</b> <a href="llms.txt">llms.txt</a> lists every skill in plain text.</li>
+<li><b>For installers:</b> <a href=".well-known/agent-skills/index.json">the skill index</a> carries a checksum for each one.</li>
+<li><b>For you:</b> <a href="{{repo}}/tree/main/skills">the source</a>. {{scriptline}}</li>
+</ul></div>
+<div class="win ask"><pre id="prompt">{{prompt}}</pre>
+<button type="button" class="get r mt5 an-fx" data-copy data-from="#prompt"><span class="ro-swap"><span>Copy the prompt</span><span>Copied</span></span></button></div>
+</div>
+</section>
+
+<section class="sec" id="motion" data-tone="plain">
+<div class="wrap mx">
+<div class="gr g6 head pb8"><h2 class="ro-show">Take the motion you want. Leave the rest.</h2>
+<p class="lead ro-show">rotor is a new animation library with one class per effect. Its generator reads your page and writes only the rules you used. Tick a few and watch the weight.</p></div>
+<div class="gr g7 benchwrap">
+<div class="side sy4">
+<p class="total tn"><span data-watch="kb">{{kb0}}</span> KB</p>
+<p><b data-watch="count">{{count0}}</b> of {{effectCount}} effects, before compression. All of them together come to {{allKb}} KB, or {{allGz}} KB compressed.</p>
+<div class="track" data-bind="--pct:pct" style="--pct:{{pct0}}"><b class="bk hf ba rp an-grow"></b></div>
+<p class="small cm">Everything stays still for people who ask their device for less motion.</p>
+</div>
+<div class="bench">{{tiles}}</div>
+</div>
+</div>
+</section>
+
+<section class="sec field" id="proof" data-tone="field">
+<div class="wrap mx sy7">
+<div class="gr g6 head"><h2 class="ro-show">We added the usual habits and measured them.</h2>
+<p class="lead ro-show">This is the page you are reading, then the same page with one common habit added. {{habits}}</p></div>
+<div class="ro-tabs runs" role="radiogroup" aria-label="Which version to show">{{runTabs}}</div>
+<div class="gr">{{runPanels}}</div>
+<p class="small">{{method}}</p>
+</div>
+</section>
+
+<section class="sec wall oh" data-tone="wall">
+<div class="wrap mx sy8">
+<div class="gr g6 head"><h2 class="ro-show">Your agent checks its own work.</h2>
+<p class="lead ro-show">The skills carry their own tools. Here is a short replay of how this page was built, with the numbers from its last build.</p></div>
+<div class="ro-tilt"><div class="win gr g7 l-c2" data-scene="1100">
+<div>
+<p class="row"><code class="ro-type" data-at="0" style="--n:37">Build a page for my skills. Be quick.</code></p>
+<ul>{{steps}}</ul>
+<button type="button" data-pause aria-pressed="false" class="r px4 py2 mt4 bd2 an-fx">Pause or play</button>
+</div>
+<div class="sy5">
+<p class="t4 b">Lighthouse, on a slow phone</p>
+{{sceneScores}}
+<p class="ro-show" data-at="6">{{sceneWeight}}</p>
+</div>
+</div></div>
+</div>
+</section>
+
+<section class="ro-flood dusk" data-tone="dusk"><div><div class="wrap mx gr g7">
+<h2>Easy to read by day. Just as easy at night.</h2>
+<div class="gr g6 m-c2">
+<div><p class="num tn">{{dayRatio}}</p><p class="lead">to 1, the contrast of this text by day.</p></div>
+<div><p class="num tn">{{nightRatio}}</p><p class="lead">to 1 at night. The usual rule asks for 4.5, and Lighthouse flags a page that falls short.</p></div>
+</div></div></div></section>
+
+<section class="sec" id="questions" data-tone="plain">
+<div class="wrap mx gr g7">
+<h2 class="ro-show">Questions, filed.</h2>
+<div class="chest gr m-c2 ro-cascade">{{drawers}}</div>
+</div>
+</section>
+</main>
+
+<footer class="wall oh" data-tone="wall">
+<div class="wrap mx gr g7 head pt9 pb8">
+<div class="sy5"><h2 class="ro-show">Hang one up.</h2>
+<button type="button" class="cmd r px5 an-fx" data-copy="{{install}}"><span class="sr">Copy: </span><span>{{install}}</span>{{copyicon}}</button></div>
+<ul class="gr g3 c2 md">
+<li><a class="ro-line" href="https://minim.herton.work/">minim</a></li><li><a class="ro-line" href="https://sscss.herton.work/">sscss</a></li>
+<li><a class="ro-line" href="https://server.herton.work/">server</a></li><li><a class="ro-line" href="{{repo}}">GitHub</a></li></ul>
+</div>
+<p class="wrap mx small pb7" style="max-width:none">Designed and built by <a href="https://github.com/hertonwork">Herton Fontineli</a>. <a href="{{repo}}">Open source</a>.</p>
+<p class="giant ro-letters" aria-hidden="true">{{letters}}</p>
+</footer>
+</div>
+<script>{{minim}}</script>
+<script>{
+const S={{sizes}},{effect}=minim,go=()=>{};
+effect(()=>{const on=Object.keys(S.own).filter(n=>app.pick[n]),need=new Set;let b=on.length?S.shared.reduced:0;
+for(const n of on){b+=S.own[n][0];S.own[n][1].forEach(x=>need.add(x))}for(const x of need)b+=S.shared[x];
+app.count=on.length;app.kb=(b/1000).toFixed(1);app.pct=Math.round(b/S.all*100)});
+effect(()=>{app.is={[app.run]:true}});
+const still=matchMedia("(prefers-reduced-motion:reduce)");
+document.querySelector(".bench").addEventListener("pointerover",e=>{const t=e.target.closest(".tile");if(!t||t.contains(e.relatedTarget)||still.matches)return;
+for(const x of t.querySelectorAll("[data-play]"))if(x.dataset.play){x.classList.toggle(x.dataset.play);x.offsetWidth;setTimeout(()=>x.classList.toggle(x.dataset.play),x.dataset.play=="ro-w"?60:1100)}else x.replaceWith(x.cloneNode(true))});
+}</script>
+</body>
+</html>

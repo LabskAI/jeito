@@ -1,0 +1,7 @@
+{
+  "brand": "jeito",
+  "url": "https://jeito.dev/",
+  "repo": "https://github.com/LabskAI/jeito",
+  "install": "npx skills add LabskAI/jeito",
+  "home": "design"
+}

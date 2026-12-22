@@ -1,0 +1,6 @@
+Set up the jeito skills from https://github.com/LabskAI/jeito in this project. They teach you to build fast web pages in one HTML file.
+
+1. List them: npx skills add LabskAI/jeito --list
+2. Read each one's SKILL.md and scripts in the repo's skills folder, and run any checks you normally run on a new skill. Tell me what each one does and what its scripts can touch.
+3. When I say go, install them: npx skills add LabskAI/jeito --skill '*'
+4. Then ask me what page I need. Build it with minim-page and style it with sscss. Add rotor where motion helps, shader-hero if I want a moving background, and simple-server to serve it.

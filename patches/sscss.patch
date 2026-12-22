@@ -1,0 +1,42 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -8,6 +8,10 @@
+   tiny, fast, build-free, or pass PageSpeed; whenever someone asks for "utility classes but smaller than Tailwind", a
+   page with no CSS framework request, or styling for a minim page; and whenever an existing page's CSS should be
+   replaced by generated, page-specific CSS. Pairs with the minim-page skill for state and events.
++license: MPL-2.0
++metadata:
++  author: Herton Fontineli
++  source: https://github.com/hertonwork/sscss
+ ---
+ 
+ # sscss
+@@ -105,7 +109,7 @@
+ ### 5. With minim
+ 
+ sscss styles the page; [minim](https://github.com/hertonwork/minim) makes it react, in the same file, with one
+-request. Use the **minim-page** skill (`npx skills add hertonwork/minim`) for the state, the `data-*` bindings, the
++request. Use the **minim-page** skill (`npx skills add LabskAI/jeito --skill minim-page`) for the state, the `data-*` bindings, the
+ commands and the Lighthouse checker; `assets/starter.html` here has both slots. The split of labor:
+ 
+ - state flips a class or a CSS variable → `data-class="an-spin:busy"`, `data-bind="--pct:level"`,
+@@ -114,7 +118,7 @@
+ - minim lite (1.2 KB) is enough when the page has no list and no `data-class`; the module build (2.5 KB) when it does.
+ 
+ Build order: state JSON → markup with sscss classes and `data-*` bindings, initial values pre-rendered → page-own
+-`<style>` → `sscss --write` → inline minim at the end of `<body>` → `check.mjs --lighthouse` from minim-page.
++`<style>` → `sscss --write` → inline minim at the end of `<body>` → `check.mjs --serve` from minim-page, and Lighthouse.
+ 
+ ## Checklist
+ 
+--- a/assets/starter.html
++++ b/assets/starter.html
+@@ -71,7 +71,7 @@
+     <p class="mt4 cm w6">Generate this page's CSS, inline minim, run the checker.</p>
+     <pre class="r bs p4 t1 mt6"><code>npx @labs_kai/sscss starter.html --write
+ node minim-page/scripts/inline.mjs starter.html
+-node minim-page/scripts/check.mjs starter.html --lighthouse</code></pre>
++node minim-page/scripts/check.mjs starter.html --serve</code></pre>
+   </section>
+ 
+ </main>

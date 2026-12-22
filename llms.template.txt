@@ -1,0 +1,37 @@
+# jeito
+
+> Open source skills that teach a coding agent to build web pages people enjoy and can use: one HTML file, no framework, no web fonts, motion included. By Herton Fontineli.
+
+Jeito (ZHAY-too) is Portuguese for a knack: the clever, practical way to get something done.
+
+## Install
+
+- See what is here: `{{install}} --list`
+- One skill: `{{install}} --skill minim-page`
+- All of them: `{{install}} --skill '*'`
+- By hand: copy a folder from {{repo}}/tree/main/skills into your agent's skills folder.
+
+Needs Node 20 or newer. The scripts read and write the page you point them at and make no network calls.
+
+## Skills
+
+{{skills}}
+
+## Which one to use
+
+- A page, form, dashboard or prototype: minim-page. It carries sscss's generator, so it works alone.
+- Styling for a page you already have: sscss.
+- Motion: rotor, one effect at a time.
+- A moving background behind a hero: shader-hero.
+- Serving the result with Node: simple-server.
+
+## Prompt for a person to paste into an agent
+
+```
+{{prompt}}
+```
+
+## More
+
+- [Source]({{repo}})
+- [Index with checksums]({{url}}.well-known/agent-skills/index.json), for installers, once the site is live

@@ -1,0 +1,13 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -8,6 +8,10 @@
+   wants a static server "without express", needs SPA fallback / history-mode routing on a plain server, wants a service
+   worker with precache, offline shell and an update prompt, wants an MCP endpoint so an agent can inspect a running site, or is working inside the hertonwork/server
+   repository. Pairs with the minim-page and sscss skills for the page itself.
++license: MIT
++metadata:
++  author: Herton Fontineli
++  source: https://github.com/hertonwork/server
+ ---
+ 
+ # simple-server

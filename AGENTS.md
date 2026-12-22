@@ -31,7 +31,7 @@ npm start        # http://127.0.0.1:2211
 npm test         # rotor's tests, then every skill's format and the page check
 ```
 
-There is nothing to install: Node 20 or newer is enough.
+There is nothing to install: Node 20 or newer is enough. One check is separate because it needs a browser: after you change an effect or the cards that show them, run `node tools/hover.mjs` with Playwright. It points a real mouse at all 21.
 
 ## Rules
 

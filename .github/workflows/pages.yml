@@ -15,7 +15,6 @@ jobs:
         with: { node-version: 22 }
       - run: npm test
       - uses: actions/configure-pages@v6
-        with: { enablement: true } # needs Pages on in the settings; this tries to turn it on
       - uses: actions/upload-pages-artifact@v5
         with: { path: public, include-hidden-files: true } # hidden files hold .well-known/agent-skills
       - id: deployment

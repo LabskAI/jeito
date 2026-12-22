@@ -63,6 +63,10 @@ code,pre,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .tile small{display:block;font-size:.86rem;line-height:1.35}
 .stage .big{font-weight:800;font-size:1.5rem;letter-spacing:-.04em;line-height:1}
 .sq{background:currentColor;border-radius:5px}
+.stage .ro-tilt{animation:ro-tilt 1.1s cubic-bezier(.2,.8,.2,1) both}/* no scrolling in a card, so these two run on time */
+.flood{inset:-60px -20px;border-radius:50%;background:var(--acc);animation:flood 1.1s ease-out both}@keyframes flood{from{transform:translateY(60%) scale(0)}}
+.stage .ro-glow::before{transition:scale .5s}.stage .ro-glow.ro-on::before{scale:1.5}
+.scr .abs{inset:0 0 -62px;background:linear-gradient(#0000 50%,var(--acc) 0);transition:transform .7s}.scr.ro-on .abs{transform:translateY(-50%)}.scr .ro-nav{height:16px;--ro-nav:currentColor;transition-delay:.35s}.scr.ro-on .ro-nav{--ro-nav:var(--sf2)}
 .cols{display:flex;gap:5px;align-items:flex-end;height:66px}.cols i{width:15px;background:currentColor;border-radius:3px 3px 0 0}.cols i:nth-child(4){background:var(--acc)}
 .total{font-size:clamp(3rem,6vw,5rem);font-weight:800;letter-spacing:-.05em;line-height:1}
 .track{height:14px;border-radius:99px;overflow:clip;background:var(--sf2)}
@@ -225,9 +229,15 @@ effect(()=>{const on=Object.keys(S.own).filter(n=>app.pick[n]),need=new Set;let 
 for(const n of on){b+=S.own[n][0];S.own[n][1].forEach(x=>need.add(x))}for(const x of need)b+=S.shared[x];
 app.count=on.length;app.kb=(b/1000).toFixed(1);app.pct=Math.round(b/S.all*100)});
 effect(()=>{app.is={[app.run]:true}});
-const still=matchMedia("(prefers-reduced-motion:reduce)");
-document.querySelector(".bench").addEventListener("pointerover",e=>{const t=e.target.closest(".tile");if(!t||t.contains(e.relatedTarget)||still.matches)return;
-for(const x of t.querySelectorAll("[data-play]"))if(x.dataset.play){x.classList.toggle(x.dataset.play);x.offsetWidth;setTimeout(()=>x.classList.toggle(x.dataset.play),x.dataset.play=="ro-w"?60:1100)}else x.replaceWith(x.cloneNode(true))});
+for(const t of document.querySelectorAll(".tile")){let on=false;const x=t.querySelector("[data-play]"),k=x?.dataset.play,
+set=v=>{if(!x||v==on)return;on=v;
+if(k=="ro-on")x.classList.toggle(k,on);
+else if(k=="hidden"||k=="ariaPressed")[...x.children].forEach((c,i)=>c[k]=(i==+on)!=(k=="hidden"));
+else if(on&&k){x.classList.add(k);x.getBoundingClientRect();x.classList.remove(k)}
+else if(on)for(const a of x.getAnimations({subtree:true})){a.currentTime=0;a.play()}},
+key=()=>!!t.querySelector(":focus-visible");
+t.onpointerenter=()=>set(true);t.onpointerleave=e=>e.pointerType=="touch"?setTimeout(()=>set(key()),1100):set(key());
+t.addEventListener("focusin",()=>key()&&set(true));t.addEventListener("focusout",()=>set(t.matches(":hover")))}
 }</script>
 </body>
 </html>

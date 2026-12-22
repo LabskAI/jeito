@@ -33,7 +33,9 @@ const pegs = (install) => skills.map((s, i) => {
 <div class="sy3 mt5"><h3>${s.name}</h3><p class="small">${s.does}</p><button type="button" class="get r an-fx" data-copy="${install} --skill ${s.get}"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for ${s.name}</span></button></div></li>`;
 }).join('\n');
 
-// a small live specimen of every effect; data-play says how the bench replays it on hover
+// A small live specimen of every effect. The whole card takes the pointer and data-play says what it does with it:
+// "" runs the animation again, "ro-w" holds the effect back and lets it arrive again, "ro-on" is on while the pointer
+// is there, and "hidden" or "ariaPressed" hands that property from the first child to the second and back.
 const spans = (s) => [...s].map((c) => `<span>${c}</span>`).join('');
 const demo = {
   'ro-words': '<span class="big ro-words" data-play><span>Up</span> <span>they</span> <span>come</span></span>',
@@ -41,10 +43,10 @@ const demo = {
   'ro-show': '<span class="sq ro-show" data-play="ro-w" style="width:84px;height:52px"></span>',
   'ro-cascade': '<span class="ro-cascade gr g2" data-play="ro-w" style="width:110px"><i class="sq" style="height:12px"></i><i class="sq" style="height:12px"></i><i class="sq" style="height:12px"></i></span>',
   'ro-pop': '<span class="badge good ro-pop" data-play="ro-w" style="--ro-delay:.1s">New</span>',
-  'ro-tilt': '<span style="perspective:300px"><i class="sq bk" style="width:96px;height:58px;transform:rotateX(38deg)"></i></span>',
-  'ro-flood': '<span class="rel oh sq" style="width:96px;height:62px"><i class="abs" style="left:18px;bottom:-34px;width:60px;height:60px;border-radius:50%;background:var(--acc)"></i></span>',
-  'ro-wipe': '<span class="rel oh sq" style="width:96px;height:58px"><i class="abs" style="inset:0 0 0 52%;background:var(--acc)"></i></span>',
-  'ro-tabs': '<span class="f ac r" style="padding:4px;gap:4px;box-shadow:inset 0 0 0 2px"><i class="sq" style="width:44px;height:24px"></i><i style="width:36px;height:24px"></i></span>',
+  'ro-tilt': '<span style="perspective:300px"><i class="sq bk ro-tilt" data-play style="width:96px;height:58px"></i></span>',
+  'ro-flood': '<span class="rel oh sq" style="width:96px;height:62px"><i class="abs flood" data-play></i></span>',
+  'ro-wipe': '<span class="gr oh sq" data-play="hidden" style="width:96px;height:58px"><i class="ro-wipe sq"></i><i class="ro-wipe" hidden style="background:var(--acc)"></i></span>',
+  'ro-tabs': '<span class="f ac r ro-tabs" data-play="ariaPressed" style="padding:4px;gap:4px;box-shadow:inset 0 0 0 2px;--r:6px;--ro-pill:currentColor"><i aria-pressed="true" style="width:40px;height:24px"></i><i aria-pressed="false" style="width:40px;height:24px"></i></span>',
   'ro-swap': '<span class="ro-swap big" data-play="ro-on"><span>Fail</span><span>Fixed</span></span>',
   'ro-bars': '<span class="cols ro-bars" data-play="ro-w"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:100%"></i><i style="height:62%"></i></span>',
   'ro-draw': '<svg class="ro-draw" data-play="ro-w" width="112" height="60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path pathLength="1" d="M5 50C30 50 30 10 56 10s26 40 51 40"/></svg>',
@@ -52,11 +54,11 @@ const demo = {
   'ro-type': '<code class="ro-type" data-play="ro-w" style="--n:8">npm test</code>',
   'ro-spin': '<i class="ro-spin" style="font-size:38px"></i>',
   'ro-flip': '<span class="ro-flip" data-play="ro-on" style="width:92px;height:58px"><i class="sq"></i><i class="sq" style="background:var(--acc)"></i></span>',
-  'ro-glow': '<span class="ro-glow" style="--ro-light:var(--acc)"><i class="sq bk" style="width:46px;height:46px"></i></span>',
-  'ro-nav': '<span class="oh r gr" style="width:104px;height:62px;box-shadow:inset 0 0 0 2px"><i class="sq" style="height:16px;border-radius:0"></i></span>',
-  'ro-swing': '<span class="ro-swing gr" data-play style="justify-items:center"><i class="sq" style="width:4px;height:34px"></i><i class="sq" style="width:34px;height:34px;border-radius:50%"></i></span>',
-  'ro-arrow': '<span class="big ro-arrow">Go <span>→</span></span>',
-  'ro-line': '<span class="big ro-line">Underline</span>',
+  'ro-glow': '<span class="ro-glow" data-play="ro-on" style="--ro-light:var(--acc)"><i class="sq bk" style="width:46px;height:46px"></i></span>',
+  'ro-nav': '<span class="oh r gr rel scr" data-play="ro-on" style="width:104px;height:62px;box-shadow:inset 0 0 0 2px"><i class="abs"></i><i class="ro-nav"></i></span>',
+  'ro-swing': '<span class="ro-swing gr" data-play="ro-on" style="justify-items:center"><i class="sq" style="width:4px;height:34px"></i><i class="sq" style="width:34px;height:34px;border-radius:50%"></i></span>',
+  'ro-arrow': '<span class="big ro-arrow" data-play="ro-on">Go <span>→</span></span>',
+  'ro-line': '<span class="big ro-line" data-play="ro-on">Underline</span>',
 };
 const picked = ['ro-words', 'ro-swing', 'ro-show', 'ro-swap'];
 const words = { stagger: () => shared.stagger(['ro-words', 'ro-bars']).length, rise: () => shared.rise().length };

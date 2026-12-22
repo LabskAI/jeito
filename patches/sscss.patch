@@ -11,7 +11,7 @@
  ---
  
  # sscss
-@@ -105,7 +109,7 @@
+@@ -106,7 +110,7 @@
  ### 5. With minim
  
  sscss styles the page; [minim](https://github.com/hertonwork/minim) makes it react, in the same file, with one
@@ -20,7 +20,7 @@
  commands and the Lighthouse checker; `assets/starter.html` here has both slots. The split of labor:
  
  - state flips a class or a CSS variable → `data-class="an-spin:busy"`, `data-bind="--pct:level"`,
-@@ -114,7 +118,7 @@
+@@ -115,7 +119,7 @@
  - minim lite (1.2 KB) is enough when the page has no list and no `data-class`; the module build (2.5 KB) when it does.
  
  Build order: state JSON → markup with sscss classes and `data-*` bindings, initial values pre-rendered → page-own

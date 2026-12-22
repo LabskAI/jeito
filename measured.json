@@ -11,7 +11,7 @@
       "requests": 1,
       "lcp": "0.8",
       "cls": "0",
-      "tbt": 38,
+      "tbt": 12,
       "failed": []
     },
     "fonts": {
@@ -74,9 +74,9 @@
     }
   },
   "build": {
-    "sscss": "sscss: 2269 B of CSS",
-    "rotor": "rotor: 21 effects, 6743 B",
-    "html": 66534
+    "sscss": "sscss: 2293 B of CSS",
+    "rotor": "rotor: 21 effects, 6767 B",
+    "html": 66606
   },
   "version": "13.9.1",
   "desktop": {
@@ -88,7 +88,7 @@
     },
     "kb": 17.8,
     "requests": 1,
-    "lcp": "0.3",
+    "lcp": "0.2",
     "cls": "0",
     "tbt": 0,
     "failed": []

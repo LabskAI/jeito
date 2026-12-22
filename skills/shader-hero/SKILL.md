@@ -9,7 +9,7 @@ description: >-
   dark mode follows. Use this when a page wants the look of sites with a video or canvas background (ocean, waves,
   aurora, silk, smoke, marble, light trails, a grid floor) but must stay fast, build-free and score 100 on PageSpeed — on minim/sscss pages or any
   HTML page. Not for interactive 3D, games or anything that needs a library.
-license: MPL-2.0
+license: MIT
 metadata:
   author: Herton Fontineli
   source: https://github.com/hertonwork/minim

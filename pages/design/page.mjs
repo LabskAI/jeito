@@ -78,7 +78,7 @@ const drawers = [
   ['Why are there no web fonts?', 'Each one is another download before people can read. The typeface already on the device is good, and set large and tight it has plenty of character.'],
   ['What happens for people who turn motion off?', 'They get the finished page at once. Every effect starts from its finished state, so nothing goes missing without it, or without JavaScript.'],
   ['Can I use just one of them?', 'Yes. Each skill works alone, on a page you already have, in PHP, Rails, Django or plain HTML.'],
-  ['What does it cost?', 'Nothing. All of it is open source, under the MIT and MPL-2.0 licenses. Each skill names its own.'],
+  ['What does it cost?', 'Nothing. All of it is open source, under the MIT license.'],
 ].map(([q, a]) => `<details name="q"><summary>${q}</summary><p>${a}</p></details>`).join('\n');
 
 const runNames = { clean: 'This page', fonts: 'Web fonts', framework: 'A framework for motion', photo: 'One big photo', grey: 'Pale grey text' };

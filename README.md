@@ -66,4 +66,4 @@ The instructions also name commands that do reach the network when you or your a
 
 [AGENTS.md](AGENTS.md) has the layout and the commands. The site in `public/` is one file, and every score on it comes from `tools/measure.mjs`.
 
-By [Herton Fontineli](https://herton.work/). minim and sscss are [MPL-2.0](LICENSES/MPL-2.0.txt). rotor, server and this site are MIT.
+By [Herton Fontineli](https://herton.work/). All of it is open source under the [MIT license](LICENSE).

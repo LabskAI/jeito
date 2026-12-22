@@ -62,4 +62,4 @@ Bytes are before compression. Effects that share rules, such as staggering, carr
 
 `src/effects.mjs` holds every effect, `src/generate.mjs` the generator. `npm test` builds and tests. The build also writes the agent skill's script and effect list in `../skills/rotor/`.
 
-By Herton Fontineli. MPL-2.0. The set of effects was chosen after studying [tasteskill.dev](https://www.tasteskill.dev), and the code is original.
+By Herton Fontineli. MIT. The set of effects was chosen after studying [tasteskill.dev](https://www.tasteskill.dev), and the code is original.

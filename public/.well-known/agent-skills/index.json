@@ -20,7 +20,7 @@
       "type": "archive",
       "description": "Give a one-file web page a living hero background — a raymarched ocean, a slow flow field of ink in the accent color, lanes of traffic running to a horizon, or your own GLSL scene — without losing Lighthouse 100/100/100/100 or adding a request. A 2 KB WebGL harness (assets/hero.js) inlined into the page: starts after load when the browser is idle, runs on real GPUs only (software renderers such as PageSpeed's own Chrome keep the plain hero), adapts its resolution to the frame rate, pauses off-screen, draws a still frame under prefers-reduced-motion, and takes its colors from the page's CSS tokens so dark mode follows. Use this when a page wants the look of sites with a video or canvas background (ocean, waves, aurora, silk, smoke, marble, light trails, a grid floor) but must stay fast, build-free and score 100 on PageSpeed — on minim/sscss pages or any HTML page. Not for interactive 3D, games or anything that needs a library.",
       "url": "/.well-known/agent-skills/shader-hero.tar.gz",
-      "digest": "sha256:a71eb0d449de0888149d60f3904dd66f66519f246655a966e4dbb4bd059dc5c6"
+      "digest": "sha256:050d73ea1c1ca99803749094f1fcce69bec166798a61c90b5e031edd00b51fbf"
     },
     {
       "name": "solos",

@@ -6,21 +6,21 @@
       "type": "archive",
       "description": "Build a web page that scores 100/100/100/100 on Google PageSpeed (Lighthouse) with zero external JavaScript or CSS requests: one HTML file, minim (a 1.2–2.5 KB reactive library) inlined, sscss utility classes with the page's CSS generated and inlined (≈1 KB), system fonts, native dialogs and buttons, CSS-only animation. Use this whenever someone asks for a landing page, demo, product page, waitlist, form, settings screen, small dashboard, prototype or \"quick page\" that must be fast, work with no build step, pass PageSpeed or Core Web Vitals, run under a strict CSP, or sit on server-rendered HTML (PHP, Rails, Django, htmx) — and whenever a page \"loads too much JS\", \"needs to score 100\", or \"should not pull in React/Vue/Alpine for this\". Also use it to add interactivity (lists, toggles, counters, live previews, modals) to an existing static page.",
       "url": "/.well-known/agent-skills/minim-page.tar.gz",
-      "digest": "sha256:d9284d2e63e6e758d300e07dc6cba656b357fc3ddf1edee8477ce3afd858fe57"
+      "digest": "sha256:6764d307bff8d9e295c043470af8a66c4f28884192537ae2d2da556aa359da9d"
     },
     {
       "name": "rotor",
       "type": "archive",
       "description": "Add motion to a web page without weighing it down: headline words that rise, lists that cascade, panels that tilt up on scroll, sliding tabs, growing charts, typing text, copy buttons that turn into a tick. One class per effect, and a generator that writes only the CSS and script the page uses. Use this when someone asks for animation, scroll effects, transitions or micro-interactions on any HTML page that must stay fast, work without a framework, and respect reduced motion.",
       "url": "/.well-known/agent-skills/rotor.tar.gz",
-      "digest": "sha256:95414b1b89169b39caa857a49218b7f0cc79b679fd892b54700ff7ab3eff1893"
+      "digest": "sha256:0f491d46b1c16a4ca2774e8c60547f0a89ae5b2ac88bb7d941c430c991855e5a"
     },
     {
       "name": "shader-hero",
       "type": "archive",
       "description": "Give a one-file web page a living hero background — a raymarched ocean, a slow flow field of ink in the accent color, lanes of traffic running to a horizon, or your own GLSL scene — without losing Lighthouse 100/100/100/100 or adding a request. A 2 KB WebGL harness (assets/hero.js) inlined into the page: starts after load when the browser is idle, runs on real GPUs only (software renderers such as PageSpeed's own Chrome keep the plain hero), adapts its resolution to the frame rate, pauses off-screen, draws a still frame under prefers-reduced-motion, and takes its colors from the page's CSS tokens so dark mode follows. Use this when a page wants the look of sites with a video or canvas background (ocean, waves, aurora, silk, smoke, marble, light trails, a grid floor) but must stay fast, build-free and score 100 on PageSpeed — on minim/sscss pages or any HTML page. Not for interactive 3D, games or anything that needs a library.",
       "url": "/.well-known/agent-skills/shader-hero.tar.gz",
-      "digest": "sha256:f5be294a35e82840c7b7a5cfa351cd18906b2611486311e696bffb5d30859f27"
+      "digest": "sha256:334f1e4c099d1c23ec1a9ff709bc2fbc9f97bbc6f91d715c6608cdcabfca4517"
     },
     {
       "name": "simple-server",

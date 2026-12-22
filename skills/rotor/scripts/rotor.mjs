@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Built from rotor/src and rotor/bin by rotor/build.mjs. Edit those.
+// Built from src/ and bin/ by build.mjs in github.com/hertonwork/rotor. Edit those.
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';

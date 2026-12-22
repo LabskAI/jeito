@@ -11,7 +11,7 @@
  ---
  
  # minim page
-@@ -133,7 +137,8 @@
+@@ -136,7 +140,8 @@
  
  ```bash
  node <skill>/scripts/check.mjs page.html            # static preflight: the rules above, in seconds

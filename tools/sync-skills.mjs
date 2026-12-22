@@ -1,7 +1,7 @@
 // node tools/sync-skills.mjs [name...]
 // Brings the skills that live in other repositories up to date: copies each from its repository, applies the change in
 // patches/<name>.patch when there is one, and records the commit in skills.json. When a change has landed at the
-// source, delete its patch. rotor is not in skills.json: it is built here, from rotor/.
+// source, delete its patch.
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

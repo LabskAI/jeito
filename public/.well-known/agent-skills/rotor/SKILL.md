@@ -16,7 +16,7 @@ metadata:
 
 1. Write the page so it is complete and readable with no motion.
 2. Add an effect only where it helps someone follow what happens: what arrived, what changed, what they pressed. One effect to an element, and a few to a page.
-3. Run `node <skill>/scripts/rotor.mjs page.html --write`. It puts `<style data-rotor>` in the head and `<script data-rotor>` at the end of the body. Run it again after every edit to the markup.
+3. Run `node <skill>/scripts/rotor.mjs page.html --write`. It puts `<style data-rotor>` in the head and `<script data-rotor>` at the end of the body. Run it again after every edit to the markup. On a page that uses sscss, run this one first, so sscss knows the `ro-*` classes have rules.
 4. Look at the page at phone and desktop widths, then once more with reduced motion on.
 
 ## Rules

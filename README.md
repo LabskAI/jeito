@@ -4,7 +4,7 @@ Open source skills that teach a coding agent to build web pages people enjoy and
 
 *Jeito* (ZHAY-too) is Portuguese for a knack: the clever, practical way to get something done.
 
-> **Draft.** This is under review. The site, jeito.dev, is not up yet, and rotor is not on npm.
+The site is [jeito.dev](https://jeito.dev/). It is a new project, and rotor, its animation library, is not on npm yet.
 
 ## Give this to your agent
 

@@ -34,4 +34,4 @@ Needs Node 20 or newer. The scripts read and write the page you point them at an
 ## More
 
 - [Source]({{repo}})
-- [Index with checksums]({{url}}.well-known/agent-skills/index.json), for installers, once the site is live
+- [Index with checksums]({{url}}.well-known/agent-skills/index.json), for installers

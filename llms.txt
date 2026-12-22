@@ -43,4 +43,4 @@ Set up the jeito skills from https://github.com/LabskAI/jeito in this project. T
 ## More
 
 - [Source](https://github.com/LabskAI/jeito)
-- [Index with checksums](https://jeito.dev/.well-known/agent-skills/index.json), for installers, once the site is live
+- [Index with checksums](https://jeito.dev/.well-known/agent-skills/index.json), for installers

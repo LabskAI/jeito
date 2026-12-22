@@ -1,7 +1,7 @@
 {
   "minim-page": { "repo": "https://github.com/hertonwork/minim", "path": "skills/minim-page", "commit": "9879110" },
-  "shader-hero": { "repo": "https://github.com/hertonwork/minim", "path": "skills/shader-hero", "commit": "9879110" },
+  "shader-hero": { "repo": "https://github.com/hertonwork/minim", "path": "skills/shader-hero", "commit": "c9966c6" },
   "sscss": { "repo": "https://github.com/hertonwork/sscss", "path": "skills/sscss", "commit": "a1fb333" },
-  "solos": { "repo": "https://github.com/hertonwork/solos", "path": "skills/solos", "commit": "be36a36" },
+  "solos": { "repo": "https://github.com/hertonwork/solos", "path": "skills/solos", "commit": "5b3e4cd" },
   "rotor": { "repo": "https://github.com/hertonwork/rotor", "path": "skills/rotor", "commit": "5bea96e" }
 }

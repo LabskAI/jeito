@@ -24,7 +24,7 @@ npx skills add LabskAI/jeito
 | **[minim](https://minim.herton.work/)**<br><sub>from 1.2 KB</sub> | **The chair.** It seats the whole page: one HTML file that reacts to people, with no framework to load. |
 | **[sscss](https://sscss.herton.work/)**<br><sub>300 B core</sub> | **The broom.** It styles the page with tiny class names, then sweeps out every rule the page never used. |
 | **[rotor](https://github.com/hertonwork/rotor)**<br><sub>21 effects, 2.6 KB</sub> | **The clock.** It adds motion that helps people follow along, one effect at a time. |
-| **[solos](https://server.herton.work/)**<br><sub>0 dependencies</sub> | **The sun.** It keeps the light on: one Node file sends the page to the browser, with nothing to install. |
+| **[solos](https://solos.herton.work/)**<br><sub>0 dependencies</sub> | **The sun.** It keeps the light on: one Node file sends the page to the browser, with nothing to install. |
 
 Every name reads the same backwards. Go on, check.
 

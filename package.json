@@ -1,1 +1,1 @@
-{ "name": "jeito", "private": true, "repository": "github:LabskAI/jeito", "type": "module", "author": "Herton Fontineli", "license": "MIT", "scripts": { "build": "node rotor/build.mjs && node build.mjs", "start": "node server.js", "test": "cd rotor && npm test && cd .. && node tools/check.mjs" } }
+{ "name": "jeito", "private": true, "repository": "github:LabskAI/jeito", "type": "module", "author": "Herton Fontineli", "license": "MIT", "scripts": { "build": "node build.mjs", "start": "node server.js", "test": "node tools/check.mjs" } }

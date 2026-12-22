@@ -7,11 +7,11 @@
         "best-practices": 100,
         "seo": 100
       },
-      "kb": 17.5,
+      "kb": 17.6,
       "requests": 1,
-      "lcp": "0.8",
+      "lcp": "0.9",
       "cls": "0",
-      "tbt": 29,
+      "tbt": 3,
       "failed": []
     },
     "fonts": {
@@ -76,7 +76,7 @@
   "build": {
     "sscss": "sscss: 2269 B of CSS",
     "rotor": "rotor: 21 effects, 6743 B",
-    "html": 63393
+    "html": 63521
   },
   "version": "13.9.1",
   "desktop": {
@@ -86,7 +86,7 @@
       "best-practices": 100,
       "seo": 100
     },
-    "kb": 17.5,
+    "kb": 17.6,
     "requests": 1,
     "lcp": "0.2",
     "cls": "0",

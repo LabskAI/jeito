@@ -4,7 +4,7 @@
    tiny, fast, build-free, or pass PageSpeed; whenever someone asks for "utility classes but smaller than Tailwind", a
    page with no CSS framework request, or styling for a minim page; and whenever an existing page's CSS should be
    replaced by generated, page-specific CSS. Pairs with the minim-page skill for state and events.
-+license: MPL-2.0
++license: MIT
 +metadata:
 +  author: Herton Fontineli
 +  source: https://github.com/hertonwork/sscss

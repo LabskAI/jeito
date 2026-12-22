@@ -29,6 +29,7 @@ export async function render(name) {
 }
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
+  await import('./tools/readme-art.mjs'); // the README's header, from the same drawings as the front page
   const pages = readdirSync(`${root}/pages`), at = (n) => site.url + (n === site.home ? '' : `${n}/`);
   mkdirSync(`${root}/public`, { recursive: true });
   writeFileSync(`${root}/public/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);

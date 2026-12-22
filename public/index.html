@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#f2b430" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0c2b2e" media="(prefers-color-scheme:dark)">
 <title>jeito: design skills for coding agents</title>
-<meta name="description" content="Five open source skills that teach a coding agent to build pages people enjoy and can use: one file, no framework, no web fonts, motion included.">
+<meta name="description" content="Four open source projects that teach a coding agent to build pages people enjoy and can use: one file, no framework, no web fonts, motion included.">
 <link rel="canonical" href="https://jeito.dev/">
 <meta property="og:title" content="jeito: design skills for coding agents">
-<meta property="og:description" content="Beautiful pages, built to be used. Five open source skills by Herton Fontineli.">
+<meta property="og:description" content="Beautiful pages, built to be used. Four open source projects by Herton Fontineli.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2b430'/%3E%3Cpath d='M0 14h64v12H0z' fill='%230f5a5e'/%3E%3Ccircle cx='32' cy='20' r='9' fill='%23b5301b'/%3E%3Cpath d='M25 34h14v22H25z' fill='%230c2b2e'/%3E%3C/svg%3E">
 <style data-sscss>*,::before,::after{box-sizing:border-box;border:0 solid}body{margin:0;font:16px/1.5 ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--ink)}img,svg{max-width:100%;height:auto}:root{--ink:#0b0f14;--mut:#4b5563;--bg:#fff;--sf:#f2f4f7;--sf2:#dfe3e9;--acc:#1a7a37;--acci:#fff;--r:8px}@media(prefers-color-scheme:dark){:root{--ink:#e6edf3;--mut:#9ca3af;--bg:#0d1117;--sf:#161b22;--sf2:#2a313b;--acc:#3fb950;--acci:#0d1117}}.abs{position:absolute}.ac{align-items:center}.an-fx{transition:background .15s,transform .12s,color .15s}.an-fx:active{transform:scale(.97)}.an-grow{width:calc(var(--pct,0)*1%);transition:width .45s cubic-bezier(.2,.8,.2,1)}.b{font-weight:700}.ba{background:var(--acc)}.bd2{border:2px solid var(--acc)}.bk{display:block}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.cm{color:var(--mut)}.f{display:flex}.g2{gap:0.5rem}.g3{gap:0.75rem}.g5{gap:1.5rem}.g6{gap:2rem}.g7{gap:3rem}.gr{display:grid}.gr>*{min-width:0}.hd{display:none}.hf{height:100%}.jb{justify-content:space-between}.md{font-weight:500}.mt1{margin-top:0.25rem}.mt4{margin-top:1rem}.mt5{margin-top:1.5rem}.mx{margin-inline:auto}.nu{text-decoration:none}.nw{white-space:nowrap}.oh{overflow:hidden}.pb4{padding-bottom:1rem}.pb7{padding-bottom:3rem}.pb8{padding-bottom:4rem}.pb9{padding-bottom:6rem}.pt7{padding-top:3rem}.pt9{padding-top:6rem}.px4{padding-inline:1rem}.px5{padding-inline:1.5rem}.py2{padding-block:0.5rem}.py4{padding-block:1rem}.r{border-radius:var(--r)}.rel{position:relative}.rp{border-radius:999px}.sb{font-weight:600}.sh{box-shadow:0 24px 60px rgb(0 0 0/.3)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sy3>*+*{margin-top:0.75rem}.sy4>*+*{margin-top:1rem}.sy5>*+*{margin-top:1.5rem}.sy7>*+*{margin-top:3rem}.sy8>*+*{margin-top:4rem}.t1{font-size:0.875rem;line-height:1.5}.t4{font-size:1.25rem;line-height:1.5}.tn{font-variant-numeric:tabular-nums}.wf{width:100%}.x{flex:1}@media(min-width:768px){.m-c2{grid-template-columns:repeat(2,minmax(0,1fr))}.m-ib{display:inline-block}}@media(min-width:1024px){.l-c2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}[hidden]{display:none!important}</style>
 <style>
@@ -40,7 +40,7 @@ code,pre,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 /* the rail */
 .rail{position:relative;padding-top:0}
 .rail::before{content:"";position:absolute;inset:0 0 auto;height:34px;background:linear-gradient(var(--rail) 82%,var(--rail2) 0);box-shadow:0 7px 0 var(--wall2)}
-.pegs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,28px);position:relative}
+.pegs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);position:relative}
 .peg{position:relative;padding-top:15px}
 .peg::before{content:"";position:absolute;left:50%;top:4px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff6 0 18%,#0000 20%),var(--red);box-shadow:4px 5px 0 var(--rail2);z-index:1}
 .peg svg{display:block;width:min(100%,236px);margin:auto;overflow:visible}
@@ -109,7 +109,7 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 @supports(interpolate-size:allow-keywords){details{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;transition:height .4s cubic-bezier(.2,.8,.2,1),content-visibility .4s allow-discrete}details[open]::details-content{height:auto}}
 .giant{font-weight:800;font-size:40vw;letter-spacing:-.04em;line-height:1.12;padding:0 0 .1em .06em;white-space:nowrap;margin:0;max-width:none;text-align:center}
 @media(max-width:767px){
-.peglist{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.pegs{grid-template-columns:repeat(5,66vw);width:max-content;padding-inline:18px;gap:22px}.peg{scroll-snap-align:center}
+.peglist{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.pegs{grid-template-columns:repeat(4,66vw);width:max-content;padding-inline:18px;gap:22px}.peg{scroll-snap-align:center}
 .scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.score{grid-template-rows:96px auto}.chest{display:grid}}
 </style>
 <script type="application/json" data-state="app" data-root="root">{"flip":false,"run":"clean","is":{"clean":true},"pick":{"ro-words":true,"ro-letters":false,"ro-show":true,"ro-cascade":false,"ro-pop":false,"ro-tilt":false,"ro-flood":false,"ro-wipe":false,"ro-tabs":false,"ro-swap":true,"ro-bars":false,"ro-draw":false,"ro-fill":false,"ro-type":false,"ro-spin":false,"ro-flip":false,"ro-glow":false,"ro-nav":false,"ro-swing":true,"ro-arrow":false,"ro-line":false},"count":4,"kb":"2.2","pct":25}</script>
@@ -128,12 +128,12 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 <section class="wall oh" data-tone="wall">
 <div class="wrap mx gr g6 head pt7 pb7">
 <h1 class="ro-words"><span>Beautiful</span> <span>pages,</span> <span>built</span> <span>to</span> <span>be</span> <span>used.</span></h1>
-<div class="sy5"><p class="lead">Five open source skills for coding agents. They hang here until yours needs one, and the page it builds is a single file that opens fast.</p>
+<div class="sy5"><p class="lead">Four open source projects for coding agents. They hang here until yours needs one, and the page it builds is a single file that opens fast.</p>
 <button type="button" class="cmd r px5 an-fx" data-copy="npx skills add LabskAI/jeito"><span class="sr">Copy: </span><span>npx skills add LabskAI/jeito</span><span class="ro-swap" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 4V3H3v10h1"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l4 4 8-10"/></svg></span></button>
 <p><a href="#agent" class="sb">Or hand your agent a prompt</a></p>
 <p class="small"><b lang="pt-BR">Jeito</b> (ZHAY-too) is Portuguese for a knack: the clever, practical way to get something done.</p></div>
 </div>
-<h2 class="sr">The skills</h2>
+<h2 class="sr">The projects</h2>
 <div class="rail pb9"><div class="peglist"><ul class="pegs wrap mx"><li class="peg"><div class="ro-swing" style="animation-delay:0ms"><svg viewBox="0 0 200 300" aria-hidden="true" focusable="false">
 <path class="sh" d="M62 24h92v176l18 6v100h-9V206H61v100h-9V200l10-10z"/>
 <g fill="var(--wood2)"><path d="M62 184h7v84h-7zM131 184h7v84h-7z"/><path d="M62 214h76v5H62zM62 244h76v5H62z"/></g>
@@ -145,7 +145,7 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 <g fill="var(--red)" opacity=".75"><path d="M51.700 168h96.600l3.400 6H48.300zM45.500 180h109l4 7H41.500z"/></g>
 <g fill="var(--wood)"><path d="M36 190h10v104H36zM154 190h10v104h-10z"/><path d="M44 218h112v6H44zM44 252h112v6H44z"/></g>
 <path fill="#fff" opacity=".22" d="M51 18h3v146h-3zM140 18h3v146h-3zM36 194h3v100h-3zM154 194h3v100h-3z"/></svg></div>
-<div class="sy3 mt5"><h3>minim-page</h3><p class="small">Builds the page itself: one HTML file that reacts to people, with no framework to load.</p><button type="button" class="get r an-fx" data-copy="npx skills add LabskAI/jeito --skill minim-page"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for minim-page</span></button></div></li>
+<div class="sy3 mt5"><h3><a class="nu ro-line" href="https://github.com/hertonwork/minim">minim</a></h3><p class="small">Builds the page itself: one HTML file that reacts to people, with no framework to load.</p><button type="button" class="get r an-fx" data-copy="npx skills add LabskAI/jeito --skill minim-page"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for minim</span></button></div></li>
 <li class="peg"><div class="ro-swing" style="animation-delay:90ms"><svg viewBox="0 0 200 300" aria-hidden="true" focusable="false">
 <path class="sh" d="M106 20h9v140l14 14 38 122H58l38-122 10-14z"/>
 <path fill="none" stroke="var(--red)" stroke-width="3.500" d="M100 34q-13-20 0-32q13 12 0 32"/>
@@ -155,19 +155,8 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 <g fill="none" stroke="var(--straw3)" stroke-width="1.500"><path d="M90 174Q84 230 54 290"/><path d="M92.5 174Q88 230 65.5 290"/><path d="M95 174Q92 230 77 290"/><path d="M97.5 174Q96 230 88.5 290"/><path d="M100 174Q100 230 100 290"/><path d="M102.5 174Q104 230 111.5 290"/><path d="M105 174Q108 230 123 290"/><path d="M107.5 174Q112 230 134.5 290"/><path d="M110 174Q116 230 146 290"/></g>
 <g fill="none" stroke="var(--red)" stroke-width="3.500"><path d="M81 194q19-6 38 0M76 210q24-7 48 0M71 226q29-8 58 0"/></g>
 <path fill="var(--iron)" d="M88 154h24l3 19H85z"/><path fill="#fff" opacity=".2" d="M88 158h24v2H88zM87 164h26v2H87z"/></svg></div>
-<div class="sy3 mt5"><h3>sscss</h3><p class="small">Styles it with tiny class names, then sweeps out every rule the page never used.</p><button type="button" class="get r an-fx" data-copy="npx skills add LabskAI/jeito --skill sscss"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for sscss</span></button></div></li>
-<li class="peg"><button type="button" class="lampbtn" commandfor="root" command="--toggle" value="flip" aria-label="Switch between day and night"><div class="ro-glow" style="--ro-light:var(--beam)"><div class="ro-swing" style="animation-delay:180ms"><svg viewBox="0 0 200 300" aria-hidden="true" focusable="false">
-<path class="sh" d="M112 44l48 50v138H70V94z"/>
-<circle cx="100" cy="21" r="15" fill="none" stroke="var(--iron)" stroke-width="5"/>
-<path fill="var(--iron)" d="M92 34h16l34 52H58z"/><path fill="#fff" opacity=".14" d="M92 34h6L74 86H58z"/>
-<path fill="var(--iron)" d="M54 86h92v9H54zM54 212h92v14H54z"/>
-<path class="glass" d="M62 95h76v117H62z"/>
-<path class="flame" d="M100 116c10 15 15 22 15 31a15 15 0 0 1-30 0c0-9 5-16 15-31z"/><path class="heart" d="M100 134c5 7 7 11 7 15a7 7 0 0 1-14 0c0-4 2-8 7-15z"/>
-<path fill="#fff" d="M91 164h18v48H91z"/><path fill="#d9e2dd" d="M103 164h6v48h-6z"/><path stroke="var(--iron)" stroke-width="2" d="M100 157v8"/>
-<path fill="var(--iron)" d="M60 95h5v117h-5zM135 95h5v117h-5zM98.500 95h3v20h-3zM62 150h76v3H62z"/>
-<path fill="#fff" opacity=".35" d="M69 101h7v45h-7z"/></svg></div></div></button>
-<div class="sy3 mt5"><h3>shader-hero</h3><p class="small">Puts a living background behind the first screen, on devices that can carry it. Tap the lamp.</p><button type="button" class="get r an-fx" data-copy="npx skills add LabskAI/jeito --skill shader-hero"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for shader-hero</span></button></div></li>
-<li class="peg"><div class="ro-swing" style="animation-delay:270ms"><svg viewBox="0 0 200 300" aria-hidden="true" focusable="false">
+<div class="sy3 mt5"><h3><a class="nu ro-line" href="https://github.com/hertonwork/sscss">sscss</a></h3><p class="small">Styles it with tiny class names, then sweeps out every rule the page never used.</p><button type="button" class="get r an-fx" data-copy="npx skills add LabskAI/jeito --skill sscss"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for sscss</span></button></div></li>
+<li class="peg"><div class="ro-swing" style="animation-delay:180ms"><svg viewBox="0 0 200 300" aria-hidden="true" focusable="false">
 <path class="sh" d="M66 28h90v92h-9v136h7v16H68v-16h7V120h-9z"/>
 <path fill="var(--red2)" d="M88 0h24v22H88z"/><circle cx="100" cy="8" r="4" fill="var(--rail)"/>
 <path fill="var(--red)" d="M54 18h92v96H54zM64 114h72v136H64zM57 250h86v14H57z"/><path fill="var(--red2)" d="M138 18h8v96h-8zM129 114h7v136h-7zM54 108h92v6H54zM57 259h86v5H57z"/>
@@ -177,16 +166,18 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 <path fill="var(--iron)" d="M76 124h48v114H76z"/>
 <g class="pend"><path stroke="var(--brass)" stroke-width="3" d="M100 124v78"/><circle cx="100" cy="208" r="14" fill="var(--brass)"/><circle cx="96" cy="204" r="5" fill="#fff" opacity=".6"/></g>
 <path fill="#fff" opacity=".18" d="M54 18h5v90h-5zM64 114h4v136h-4z"/></svg></div>
-<div class="sy3 mt5"><h3>rotor</h3><p class="small">Adds motion that helps people follow along, one effect at a time.</p><button type="button" class="get r an-fx" data-copy="npx skills add LabskAI/jeito --skill rotor"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for rotor</span></button></div></li>
-<li class="peg"><div class="ro-swing" style="animation-delay:360ms"><svg viewBox="0 0 200 300" aria-hidden="true" focusable="false">
-<path class="sh" d="M56 132h112l-13 144H69z"/>
-<path fill="none" stroke="var(--iron)" stroke-width="5" d="M48 134C44 60 78 8 100 4c22 4 56 56 52 130"/>
-<path fill="#5d8f93" d="M42 122h116l-14 146H56z"/><path fill="#457377" d="M126 122h32l-14 146h-20z"/><path fill="#77a8ab" d="M42 122h14l10 146H56z"/>
-<g stroke="#335c60" stroke-width="1.600"><path d="M58 128L68 268"/><path d="M72 128L78.7 268"/><path d="M86 128L89.4 268"/><path d="M100 128L100.1 268"/><path d="M114 128L110.8 268"/><path d="M128 128L121.5 268"/><path d="M142 128L132.2 268"/></g>
-<ellipse cx="100" cy="122" rx="58" ry="13" fill="#77a8ab"/><ellipse cx="100" cy="123" rx="50" ry="9" fill="#244a4e"/>
-<path fill="var(--iron)" d="M44.500 150q55 17 111 0l-1.200 13q-54 16-108.600 0zM52.500 232q47 14 95 0l-1.200 13q-46 13-92.600 0z"/>
-<circle cx="48" cy="134" r="6" fill="var(--iron)"/><circle cx="152" cy="134" r="6" fill="var(--iron)"/></svg></div>
-<div class="sy3 mt5"><h3>simple-server</h3><p class="small">Carries it all to the browser from a small Node server with nothing to install.</p><button type="button" class="get r an-fx" data-copy="npx skills add LabskAI/jeito --skill simple-server"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for simple-server</span></button></div></li></ul></div></div>
+<div class="sy3 mt5"><h3><a class="nu ro-line" href="https://github.com/hertonwork/rotor">rotor</a></h3><p class="small">Adds motion that helps people follow along, one effect at a time.</p><button type="button" class="get r an-fx" data-copy="npx skills add LabskAI/jeito --skill rotor"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for rotor</span></button></div></li>
+<li class="peg"><button type="button" class="lampbtn" commandfor="root" command="--toggle" value="flip" aria-label="Switch between day and night"><div class="ro-glow" style="--ro-light:var(--beam)"><div class="ro-swing" style="animation-delay:270ms"><svg viewBox="0 0 200 300" aria-hidden="true" focusable="false">
+<path class="sh" d="M112 44l48 50v138H70V94z"/>
+<circle cx="100" cy="21" r="15" fill="none" stroke="var(--iron)" stroke-width="5"/>
+<path fill="var(--iron)" d="M92 34h16l34 52H58z"/><path fill="#fff" opacity=".14" d="M92 34h6L74 86H58z"/>
+<path fill="var(--iron)" d="M54 86h92v9H54zM54 212h92v14H54z"/>
+<path class="glass" d="M62 95h76v117H62z"/>
+<path class="flame" d="M100 116c10 15 15 22 15 31a15 15 0 0 1-30 0c0-9 5-16 15-31z"/><path class="heart" d="M100 134c5 7 7 11 7 15a7 7 0 0 1-14 0c0-4 2-8 7-15z"/>
+<path fill="#fff" d="M91 164h18v48H91z"/><path fill="#d9e2dd" d="M103 164h6v48h-6z"/><path stroke="var(--iron)" stroke-width="2" d="M100 157v8"/>
+<path fill="var(--iron)" d="M60 95h5v117h-5zM135 95h5v117h-5zM98.500 95h3v20h-3zM62 150h76v3H62z"/>
+<path fill="#fff" opacity=".35" d="M69 101h7v45h-7z"/></svg></div></div></button>
+<div class="sy3 mt5"><h3><a class="nu ro-line" href="https://github.com/hertonwork/server">server</a></h3><p class="small">Keeps the light on: one Node file sends the page to the browser, with nothing to install. Tap the lamp.</p><button type="button" class="get r an-fx" data-copy="npx skills add LabskAI/jeito --skill simple-server"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for server</span></button></div></li></ul></div></div>
 </section>
 
 <section class="sec" id="agent" data-tone="plain">
@@ -203,7 +194,7 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 1. List them: npx skills add LabskAI/jeito --list
 2. Read each one's SKILL.md and scripts in the repo's skills folder, and run any checks you normally run on a new skill. Tell me what each one does and what its scripts can touch.
 3. When I say go, install them: npx skills add LabskAI/jeito --skill '*'
-4. Then ask me what page I need. Build it with minim-page and style it with sscss. Add rotor where motion helps, shader-hero if I want a moving background, and simple-server to serve it.</pre>
+4. Then ask me what page I need. Build it with minim and style it with sscss. Add rotor where motion helps, and use server to serve it.</pre>
 <button type="button" class="get r mt5 an-fx" data-copy data-from="#prompt"><span class="ro-swap"><span>Copy the prompt</span><span>Copied</span></span></button></div>
 </div>
 </section>
@@ -247,10 +238,10 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 <section class="sec field" id="proof" data-tone="field">
 <div class="wrap mx sy7">
 <div class="gr g6 head"><h2 class="ro-show">We added the usual habits and measured them.</h2>
-<p class="lead ro-show">This is the page you are reading, then the same page with one common habit added. Fonts and a framework barely move the score, but they make the page 7 and 8 times heavier. One big photo costs 27 points.</p></div>
+<p class="lead ro-show">This is the page you are reading, then the same page with one common habit added. Fonts and a framework barely move the score, but they make the page 7 and 8 times heavier. One big photo costs 26 points.</p></div>
 <div class="ro-tabs runs" role="radiogroup" aria-label="Which version to show"><label><input type="radio" name="run" value="clean" data-command="change:--set" data-key="run" checked>This page</label><label><input type="radio" name="run" value="fonts" data-command="change:--set" data-key="run">Web fonts</label><label><input type="radio" name="run" value="framework" data-command="change:--set" data-key="run">A framework for motion</label><label><input type="radio" name="run" value="photo" data-command="change:--set" data-key="run">One big photo</label><label><input type="radio" name="run" value="grey" data-command="change:--set" data-key="run">Pale grey text</label></div>
 <div class="gr"><div class="ro-wipe report gr g7 two" data-show="is.clean">
-<div class="sy4"><p class="weight tn">18 KB</p><p>One file. Nothing else to fetch.</p><p class="small tn">1 request. Main content shows after 0.8 s.</p></div>
+<div class="sy4"><p class="weight tn">18 KB</p><p>One file. Nothing else to fetch.</p><p class="small tn">1 request. Main content shows after 0.9 s.</p></div>
 <div class="scores"><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Speed</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Accessibility</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Good practice</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Search</p></div></div>
 </div>
 <div class="ro-wipe report gr g7 two" data-show="is.fonts" hidden>
@@ -259,14 +250,14 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 </div>
 <div class="ro-wipe report gr g7 two" data-show="is.framework" hidden>
 <div class="sy4"><p class="weight tn">135 KB</p><p>React and an animation library, loaded in the head to do the same job as the motion here.</p><p class="small tn">2 requests. Main content shows after 0.8 s.</p></div>
-<div class="scores"><div class="score low"><div class="col ro-bars"><i style="height:98%"></i></div><p class="small"><b class="bk tn">98</b>Speed</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Accessibility</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Good practice</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Search</p></div></div>
+<div class="scores"><div class="score low"><div class="col ro-bars"><i style="height:97%"></i></div><p class="small"><b class="bk tn">97</b>Speed</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Accessibility</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Good practice</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Search</p></div></div>
 </div>
 <div class="ro-wipe report gr g7 two" data-show="is.photo" hidden>
 <div class="sy4"><p class="weight tn">2.2 MB</p><p>An uncompressed picture behind the headline, the way it came from the designer.</p><p class="small tn">2 requests. Main content shows after 11.4 s.</p></div>
-<div class="scores"><div class="score low"><div class="col ro-bars"><i style="height:73%"></i></div><p class="small"><b class="bk tn">73</b>Speed</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Accessibility</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Good practice</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Search</p></div></div>
+<div class="scores"><div class="score low"><div class="col ro-bars"><i style="height:74%"></i></div><p class="small"><b class="bk tn">74</b>Speed</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Accessibility</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Good practice</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Search</p></div></div>
 </div>
 <div class="ro-wipe report gr g7 two" data-show="is.grey" hidden>
-<div class="sy4"><p class="weight tn">18 KB</p><p>The running text in a soft, fashionable grey. Speed is untouched, and fewer people can read it.</p><p class="small tn">1 request. Main content shows after 0.9 s.</p></div>
+<div class="sy4"><p class="weight tn">18 KB</p><p>The running text in a soft, fashionable grey. Speed is untouched, and fewer people can read it.</p><p class="small tn">1 request. Main content shows after 0.8 s.</p></div>
 <div class="scores"><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Speed</p></div><div class="score low"><div class="col ro-bars"><i style="height:96%"></i></div><p class="small"><b class="bk tn">96</b>Accessibility</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Good practice</p></div><div class="score"><div class="col ro-bars"><i style="height:100%"></i></div><p class="small"><b class="bk tn">100</b>Search</p></div></div>
 </div></div>
 <p class="small">Lighthouse 13.9.1, phone settings, middle of three runs on Dec 22, 2026, on a test machine served by the server above. Your own numbers will differ a little.</p>
@@ -314,7 +305,7 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 <details name="q"><summary>Why are there no web fonts?</summary><p>Each one is another download before people can read. The typeface already on the device is good, and set large and tight it has plenty of character.</p></details>
 <details name="q"><summary>What happens for people who turn motion off?</summary><p>They get the finished page at once. Every effect starts from its finished state, so nothing goes missing without it, or without JavaScript.</p></details>
 <details name="q"><summary>Can I use just one of them?</summary><p>Yes. Each skill works alone, on a page you already have, in PHP, Rails, Django or plain HTML.</p></details>
-<details name="q"><summary>What does it cost?</summary><p>Nothing. All of it is open source, under the MIT and MPL-2.0 licenses. Each skill names its own.</p></details></div>
+<details name="q"><summary>What does it cost?</summary><p>Nothing. All of it is open source, under the MIT license.</p></details></div>
 </div>
 </section>
 </main>

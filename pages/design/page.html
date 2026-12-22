@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#f2b430" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0c2b2e" media="(prefers-color-scheme:dark)">
 <title>{{brand}}: design skills for coding agents</title>
-<meta name="description" content="Five open source skills that teach a coding agent to build pages people enjoy and can use: one file, no framework, no web fonts, motion included.">
+<meta name="description" content="Four open source projects that teach a coding agent to build pages people enjoy and can use: one file, no framework, no web fonts, motion included.">
 <link rel="canonical" href="{{url}}">
 <meta property="og:title" content="{{brand}}: design skills for coding agents">
-<meta property="og:description" content="Beautiful pages, built to be used. Five open source skills by Herton Fontineli.">
+<meta property="og:description" content="Beautiful pages, built to be used. Four open source projects by Herton Fontineli.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2b430'/%3E%3Cpath d='M0 14h64v12H0z' fill='%230f5a5e'/%3E%3Ccircle cx='32' cy='20' r='9' fill='%23b5301b'/%3E%3Cpath d='M25 34h14v22H25z' fill='%230c2b2e'/%3E%3C/svg%3E">
 <!--sscss-->
 <style>
@@ -40,7 +40,7 @@ code,pre,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 /* the rail */
 .rail{position:relative;padding-top:0}
 .rail::before{content:"";position:absolute;inset:0 0 auto;height:34px;background:linear-gradient(var(--rail) 82%,var(--rail2) 0);box-shadow:0 7px 0 var(--wall2)}
-.pegs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,28px);position:relative}
+.pegs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);position:relative}
 .peg{position:relative;padding-top:15px}
 .peg::before{content:"";position:absolute;left:50%;top:4px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff6 0 18%,#0000 20%),var(--red);box-shadow:4px 5px 0 var(--rail2);z-index:1}
 .peg svg{display:block;width:min(100%,236px);margin:auto;overflow:visible}
@@ -109,7 +109,7 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 @supports(interpolate-size:allow-keywords){details{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;transition:height .4s cubic-bezier(.2,.8,.2,1),content-visibility .4s allow-discrete}details[open]::details-content{height:auto}}
 .giant{font-weight:800;font-size:40vw;letter-spacing:-.04em;line-height:1.12;padding:0 0 .1em .06em;white-space:nowrap;margin:0;max-width:none;text-align:center}
 @media(max-width:767px){
-.peglist{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.pegs{grid-template-columns:repeat(5,66vw);width:max-content;padding-inline:18px;gap:22px}.peg{scroll-snap-align:center}
+.peglist{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.pegs{grid-template-columns:repeat(4,66vw);width:max-content;padding-inline:18px;gap:22px}.peg{scroll-snap-align:center}
 .scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.score{grid-template-rows:96px auto}.chest{display:grid}}
 </style>
 <script type="application/json" data-state="app" data-root="root">{{state}}</script>
@@ -127,12 +127,12 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 <section class="wall oh" data-tone="wall">
 <div class="wrap mx gr g6 head pt7 pb7">
 <h1 class="ro-words"><span>Beautiful</span> <span>pages,</span> <span>built</span> <span>to</span> <span>be</span> <span>used.</span></h1>
-<div class="sy5"><p class="lead">Five open source skills for coding agents. They hang here until yours needs one, and the page it builds is a single file that opens fast.</p>
+<div class="sy5"><p class="lead">Four open source projects for coding agents. They hang here until yours needs one, and the page it builds is a single file that opens fast.</p>
 <button type="button" class="cmd r px5 an-fx" data-copy="{{install}}"><span class="sr">Copy: </span><span>{{install}}</span>{{copyicon}}</button>
 <p><a href="#agent" class="sb">Or hand your agent a prompt</a></p>
 <p class="small"><b lang="pt-BR">Jeito</b> (ZHAY-too) is Portuguese for a knack: the clever, practical way to get something done.</p></div>
 </div>
-<h2 class="sr">The skills</h2>
+<h2 class="sr">The projects</h2>
 <div class="rail pb9"><div class="peglist"><ul class="pegs wrap mx">{{pegs}}</ul></div></div>
 </section>
 

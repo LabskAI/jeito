@@ -8,7 +8,7 @@ description: >-
   pass PageSpeed or Core Web Vitals, run under a strict CSP, or sit on server-rendered HTML (PHP, Rails, Django, htmx) —
   and whenever a page "loads too much JS", "needs to score 100", or "should not pull in React/Vue/Alpine for this".
   Also use it to add interactivity (lists, toggles, counters, live previews, modals) to an existing static page.
-license: MPL-2.0
+license: MIT
 metadata:
   author: Herton Fontineli
   source: https://github.com/hertonwork/minim

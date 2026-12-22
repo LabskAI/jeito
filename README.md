@@ -1,10 +1,34 @@
+<p align="center">
+  <a href="https://jeito.dev/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/readme/night.svg">
+      <img src=".github/readme/day.svg" width="100%" alt="Beautiful pages, built to be used. Four things hang on a rail: a chair named minim, a broom named sscss, a clock named rotor and a lamp named server.">
+    </picture>
+  </a>
+</p>
+
 # jeito
 
-Open source skills that teach a coding agent to build web pages people enjoy and can use: one HTML file, no framework, no web fonts, motion included.
+**Three palindromes and a server.** Small open source projects that teach your coding agent to build web pages people enjoy and can use: one HTML file, no framework, no web fonts, motion included.
 
-*Jeito* (ZHAY-too) is Portuguese for a knack: the clever, practical way to get something done.
+```sh
+npx skills add LabskAI/jeito
+```
 
-The site is [jeito.dev](https://jeito.dev/). It is a new project, and rotor, its animation library, is not on npm yet.
+*Jeito* (ZHAY-too) is Portuguese for a knack: the clever, practical way to get something done. See it at work on **[jeito.dev](https://jeito.dev/)**: one file, one request, 100 in every Lighthouse category.
+
+## On the rail
+
+| Project | What it does |
+|---|---|
+| **[minim](https://minim.herton.work/)**<br><sub>from 1.2 KB</sub> | **The chair.** It seats the whole page: one HTML file that reacts to people, with no framework to load. |
+| **[sscss](https://sscss.herton.work/)**<br><sub>300 B core</sub> | **The broom.** It styles the page with tiny class names, then sweeps out every rule the page never used. |
+| **[rotor](https://github.com/hertonwork/rotor)**<br><sub>21 effects, 2.6 KB</sub> | **The clock.** It adds motion that helps people follow along, one effect at a time. |
+| **[server](https://server.herton.work/)**<br><sub>0 dependencies</sub> | **The lamp.** It keeps the light on: one Node file sends the page to the browser, with nothing to install. |
+
+minim, sscss and rotor read the same backwards. server comes out as *revres*, so it just serves.
+
+Sizes are compressed. On npm they are `@labs_kai/minim`, `@labs_kai/sscss` and `@labs_kai/server`; rotor is not there yet.
 
 ## Give this to your agent
 
@@ -16,42 +40,30 @@ Set up the jeito skills from https://github.com/LabskAI/jeito in this project. T
 1. List them: npx skills add LabskAI/jeito --list
 2. Read each one's SKILL.md and scripts in the repo's skills folder, and run any checks you normally run on a new skill. Tell me what each one does and what its scripts can touch.
 3. When I say go, install them: npx skills add LabskAI/jeito --skill '*'
-4. Then ask me what page I need. Build it with minim-page and style it with sscss. Add rotor where motion helps, shader-hero if I want a moving background, and simple-server to serve it.
+4. Then ask me what page I need. Build it with minim and style it with sscss. Add rotor where motion helps, and use server to serve it.
 ```
 
-## Or install them yourself
+## Or install it yourself
 
 ```sh
-npx skills add LabskAI/jeito --list                 # what is here
-npx skills add LabskAI/jeito --skill minim-page     # one of them
-npx skills add LabskAI/jeito --skill '*'            # all of them
+npx skills add LabskAI/jeito --list         # look first
+npx skills add LabskAI/jeito --skill '*'    # take everything
+npx skills add hertonwork/sscss             # take one: minim, sscss, rotor or server
 ```
 
-`npx skills` is [Vercel's installer](https://github.com/vercel-labs/skills). It sends anonymous usage data unless you set `DO_NOT_TRACK=1`. You can also copy a folder from `skills/` into your agent's skills folder by hand.
+`npx skills` is [Vercel's installer](https://github.com/vercel-labs/skills). It sends anonymous usage data unless you set `DO_NOT_TRACK=1`. You can also copy a folder from [`skills/`](skills) into your agent's skills folder by hand.
 
-| Skill | What it does | License |
-|---|---|---|
-| [`minim-page`](skills/minim-page/SKILL.md) | builds the page: one HTML file that reacts to people | MPL-2.0 |
-| [`sscss`](skills/sscss/SKILL.md) | styles it with tiny class names and keeps only the rules the page uses | MPL-2.0 |
-| [`shader-hero`](skills/shader-hero/SKILL.md) | puts a moving background behind the first screen | MPL-2.0 |
-| [`rotor`](skills/rotor/SKILL.md) | adds motion, one effect at a time | MIT |
-| [`simple-server`](skills/simple-server/SKILL.md) | serves it from a small Node server | MIT |
+## What it can touch
 
-## What the skills can touch
+Each skill is a `SKILL.md`, some reference text, and small Node scripts with no dependencies. The scripts read the page you name and, with `--write`, change it. They make no network calls. Two things to know about minim:
 
-Each skill is a `SKILL.md`, some reference text, and small Node scripts with no dependencies. The scripts read the page you name and, with `--write`, change it. They make no network calls. Two things to know:
-
-- `minim-page/scripts/check.mjs --serve` puts your page on `localhost` until you stop it, so you can run Lighthouse on it.
-- `shader-hero/scripts/inline.mjs` uses `esbuild` to shrink its output if your project already has it.
+- Its page check can put your page on `localhost` with `--serve`, until you stop it, so you can run Lighthouse on it.
+- Its moving backgrounds are shrunk with `esbuild` if your project already has it.
 
 The instructions also name commands that do reach the network when you or your agent run them, such as `npx lighthouse` and `npx @labs_kai/server`.
-
-## rotor
-
-[rotor](https://github.com/hertonwork/rotor) is the animation library behind the skill, in its own repository: 21 effects, one class each, and a page carries only the ones it uses. All of them together are 8.5 KB, or 2.6 KB compressed.
 
 ## Work on it
 
 [AGENTS.md](AGENTS.md) has the layout and the commands. The site in `public/` is one file, and every score on it comes from `tools/measure.mjs`.
 
-By [Herton Fontineli](https://github.com/hertonwork). The site and rotor are MIT. The skills from [minim](https://github.com/hertonwork/minim) and [sscss](https://github.com/hertonwork/sscss) stay under [MPL-2.0](LICENSES/MPL-2.0.txt).
+By [Herton Fontineli](https://herton.work/). All of it is open source under the [MIT license](LICENSE).

@@ -15,20 +15,21 @@ Read a skill's `SKILL.md` and `scripts/` before you install it, and get your use
 
 | Path | What | Edit? |
 |---|---|---|
-| `skills/rotor/SKILL.md` | the rotor skill | yes, outside the `effects` markers |
-| `skills/rotor/scripts/rotor.mjs` | rotor in one file | no, `npm run build` |
-| `skills/minim-page`, `shader-hero`, `sscss`, `simple-server` | copies from their own repositories, listed in `skills.json` | at the source, or as a patch in `patches/`, then `node tools/sync-skills.mjs` |
-| `rotor/` | the animation library: `src/effects.mjs` holds every effect, `src/generate.mjs` the generator | yes, except `dist/` |
+| `skills/minim-page`, `shader-hero`, `sscss`, `simple-server`, `rotor` | copies from their own repositories, listed in `skills.json` | at the source, or as a patch in `patches/`, then `node tools/sync-skills.mjs` |
 | `pages/<name>/` | one folder per page: `page.html` with `{{slots}}`, and `page.mjs` that fills them. The one named `home` in `site.json` is the front page | yes |
 | `site.json`, `prompt.txt`, `llms.template.txt` | name, addresses, the prompt people copy, the plain text guide | yes |
 | `llms.txt`, `public/` | built, with `/.well-known/agent-skills/` for installers | no, `npm run build` |
 | `measured.json` | Lighthouse results the page prints | no, `tools/measure.mjs` |
 | `vendor/server/` | the server from [hertonwork/server](https://github.com/hertonwork/server) | at the source |
 
+rotor, the animation library, lives in [hertonwork/rotor](https://github.com/hertonwork/rotor). The site builds with
+the one-file generator in `skills/rotor/scripts/rotor.mjs`, so a change to an effect lands there first, then here with
+`node tools/sync-skills.mjs rotor`.
+
 ```sh
-npm run build    # rotor, then the site, llms.txt and the skill index
+npm run build    # the site, llms.txt and the skill index
 npm start        # http://127.0.0.1:2211
-npm test         # rotor's tests, then every skill's format and the page check
+npm test         # every skill's format and the page check
 ```
 
 There is nothing to install: Node 20 or newer is enough. One check is separate because it needs a browser: after you change an effect or the cards that show them, run `node tools/hover.mjs` with Playwright. It points a real mouse at all 21.

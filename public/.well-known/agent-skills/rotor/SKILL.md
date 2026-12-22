@@ -9,7 +9,7 @@ description: >-
 license: MIT
 metadata:
   author: Herton Fontineli
-  source: https://github.com/LabskAI/jeito
+  source: https://github.com/hertonwork/rotor
 ---
 
 # rotor

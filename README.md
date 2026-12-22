@@ -48,7 +48,7 @@ The instructions also name commands that do reach the network when you or your a
 
 ## rotor
 
-[`rotor/`](rotor/README.md) is the animation library behind the skill: 21 effects, one class each, and a page carries only the ones it uses. All of them together are 8.4 KB, or 2.6 KB compressed.
+[rotor](https://github.com/hertonwork/rotor) is the animation library behind the skill, in its own repository: 21 effects, one class each, and a page carries only the ones it uses. All of them together are 8.5 KB, or 2.6 KB compressed.
 
 ## Work on it
 

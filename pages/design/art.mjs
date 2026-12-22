@@ -1,4 +1,4 @@
-// The five things on the rail. Each hangs from (100, 0) in a 200 x 300 box; light comes from the left.
+// The four things on the rail. Each hangs from (100, 0) in a 200 x 300 box; light comes from the left.
 const svg = (inner) => `<svg viewBox="0 0 200 300" aria-hidden="true" focusable="false">${inner}</svg>`;
 const range = (n) => Array.from({ length: n }, (_, i) => i);
 
@@ -45,12 +45,3 @@ export const clock = svg(`
 <path fill="var(--iron)" d="M76 124h48v114H76z"/>
 <g class="pend"><path stroke="var(--brass)" stroke-width="3" d="M100 124v78"/><circle cx="100" cy="208" r="14" fill="var(--brass)"/><circle cx="96" cy="204" r="5" fill="#fff" opacity=".6"/></g>
 <path fill="#fff" opacity=".18" d="M54 18h5v90h-5zM64 114h4v136h-4z"/>`);
-
-export const pail = svg(`
-<path class="sh" d="M56 132h112l-13 144H69z"/>
-<path fill="none" stroke="var(--iron)" stroke-width="5" d="M48 134C44 60 78 8 100 4c22 4 56 56 52 130"/>
-<path fill="#5d8f93" d="M42 122h116l-14 146H56z"/><path fill="#457377" d="M126 122h32l-14 146h-20z"/><path fill="#77a8ab" d="M42 122h14l10 146H56z"/>
-<g stroke="#335c60" stroke-width="1.600">${range(7).map((i) => `<path d="M${58 + i * 14} 128L${68 + i * 10.7} 268"/>`).join('')}</g>
-<ellipse cx="100" cy="122" rx="58" ry="13" fill="#77a8ab"/><ellipse cx="100" cy="123" rx="50" ry="9" fill="#244a4e"/>
-<path fill="var(--iron)" d="M44.500 150q55 17 111 0l-1.200 13q-54 16-108.600 0zM52.500 232q47 14 95 0l-1.200 13q-46 13-92.600 0z"/>
-<circle cx="48" cy="134" r="6" fill="var(--iron)"/><circle cx="152" cy="134" r="6" fill="var(--iron)"/>`);

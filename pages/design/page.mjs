@@ -18,19 +18,19 @@ export const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => 
 const tick = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l4 4 8-10"/></svg>';
 const copyicon = `<span class="ro-swap" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 4V3H3v10h1"/></svg>${tick}</span>`;
 
-const skills = [
-  { art: 'chair', name: 'minim-page', does: 'Builds the page itself: one HTML file that reacts to people, with no framework to load.', get: 'minim-page' },
+// One thing for each project. `get` is the name its skill installs under.
+const projects = [
+  { art: 'chair', name: 'minim', does: 'Builds the page itself: one HTML file that reacts to people, with no framework to load.', get: 'minim-page' },
   { art: 'broom', name: 'sscss', does: 'Styles it with tiny class names, then sweeps out every rule the page never used.', get: 'sscss' },
-  { art: 'lamp', name: 'shader-hero', does: 'Puts a living background behind the first screen, on devices that can carry it. Tap the lamp.', get: 'shader-hero' },
   { art: 'clock', name: 'rotor', does: 'Adds motion that helps people follow along, one effect at a time.', get: 'rotor' },
-  { art: 'pail', name: 'simple-server', does: 'Carries it all to the browser from a small Node server with nothing to install.', get: 'simple-server' },
+  { art: 'lamp', name: 'server', does: 'Keeps the light on: one Node file sends the page to the browser, with nothing to install. Tap the lamp.', get: 'simple-server' },
 ];
-const pegs = (install) => skills.map((s, i) => {
+const pegs = (install) => projects.map((s, i) => {
   const thing = `<div class="ro-swing" style="animation-delay:${i * 90}ms">${art[s.art]}</div>`;
   return `<li class="peg">${s.art === 'lamp'
     ? `<button type="button" class="lampbtn" commandfor="root" command="--toggle" value="flip" aria-label="Switch between day and night"><div class="ro-glow" style="--ro-light:var(--beam)">${thing}</div></button>`
     : thing}
-<div class="sy3 mt5"><h3>${s.name}</h3><p class="small">${s.does}</p><button type="button" class="get r an-fx" data-copy="${install} --skill ${s.get}"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for ${s.name}</span></button></div></li>`;
+<div class="sy3 mt5"><h3><a class="nu ro-line" href="https://github.com/hertonwork/${s.name}">${s.name}</a></h3><p class="small">${s.does}</p><button type="button" class="get r an-fx" data-copy="${install} --skill ${s.get}"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for ${s.name}</span></button></div></li>`;
 }).join('\n');
 
 // A small live specimen of every effect. The whole card takes the pointer and data-play says what it does with it:

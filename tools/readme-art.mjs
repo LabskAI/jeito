@@ -1,13 +1,13 @@
 // Draws the header of README.md, by day and by night, into .github/readme/. npm run build runs it.
 // The things on the rail and their colors are the site's own, from pages/design/. The letters are outlines of Inter
 // Display ExtraBold (SIL Open Font License), so the picture is the same on every machine and loads nothing else.
-// Each name turns half way round while its letters stay upright. minim, sscss and rotor are palindromes, so they come
-// out as they went in. server comes out as revres, shakes its head and turns on.
+// Each name turns half way round while its letters stay upright. All four are palindromes, so they come out as
+// they went in.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import * as art from '../pages/design/art.mjs';
 import { palette } from '../pages/design/page.mjs';
 
-const things = [['minim', art.chair], ['sscss', art.broom], ['rotor', art.clock], ['server', art.lamp]];
+const things = [['minim', art.chair], ['sscss', art.broom], ['rotor', art.clock], ['solos', art.sun]];
 const headline = 'Beautiful pages, built to be used.';
 const W = 1280, H = 680, rail = 170, column = 296, big = 78, name = 62, thing = 1.06;
 const cycle = 10, rounds = 6; // it plays for a minute, then rests
@@ -53,11 +53,11 @@ const word = (text) => {
   return [...text].map((c, i) => { const at = x + widths[i] / 2; x += widths[i]; return `<g transform="translate(${n(at * name / 1000)})"><g class="k"><use href="#${id(c)}" transform="scale(${name / 1000})translate(${n(-letters[c][0] / 2)} ${n(xHeight / 2)})"/></g></g>`; }).join('');
 };
 const columns = things.map(([text, svg], i) => {
-  const x = W / 2 + (i - (things.length - 1) / 2) * column, joke = text === [...text].reverse().join('') ? '' : ' j';
-  const beam = svg === art.lamp ? '<ellipse class="b" cx="100" cy="165" rx="190" ry="165" fill="url(#beam)"/>' : ''; // it lights the wall, so it stays put
+  const x = W / 2 + (i - (things.length - 1) / 2) * column;
+  const beam = svg === art.sun ? '<ellipse class="b" cx="100" cy="152" rx="134" ry="134" fill="url(#beam)"/>' : ''; // it lights the wall, so it stays put
   return `<g style="--t:${n(1.2 + i * 0.7)}s"><g transform="translate(${n(x - 100 * thing)} ${rail + 15})scale(${thing})">${beam}<g class="h">${inner(svg)}</g></g>
 <g transform="translate(${n(x)} ${rail + 17})"><circle cx="4" cy="5" r="13" fill="var(--rail2)"/><circle r="13" fill="var(--red)"/><circle cx="-4" cy="-4.500" r="4.500" fill="#fff" opacity=".4"/></g>
-<g transform="translate(${n(x)} ${H - 106})"><g class="s${joke}"><g class="w${joke}">${word(text)}</g></g></g></g>`;
+<g transform="translate(${n(x)} ${H - 106})"><g class="w">${word(text)}</g></g></g>`;
 }).join('\n');
 
 const draw = (colors) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
@@ -66,15 +66,12 @@ svg{${Object.entries(colors).map(([k, v]) => `--${k}:${v}`).join(';')};${own}}
 .t,.w{fill:var(--ink)}.sh{fill:var(--wall2);transform:translate(10px,9px)}
 .h{transform-origin:100px 0;animation:h ${cycle}s ease-in-out var(--t) ${rounds} both}
 .w,.k{animation:w ${cycle}s cubic-bezier(.5,-.25,.3,1.25) var(--t) ${rounds} both}.k{animation-name:k}
-.w.j{animation-name:wj}.w.j .k{animation-name:kj}.s.j{animation:no ${cycle}s linear var(--t) ${rounds} both}
-.glass{fill:var(--glass)}.flame{fill:var(--fire)}.heart{fill:var(--heart)}
-.flame,.heart{transform-origin:100px 160px;animation:f .9s ease-in-out ${Math.round((cycle * rounds) / 0.9)} alternate}.b{transform-origin:100px 165px;animation:b 5s ease-in-out ${(cycle * rounds) / 5} alternate}
+.face{fill:var(--face)}.rays{transform-origin:100px 152px;transform:rotate(var(--turn)) scale(var(--grow));animation:r ${cycle}s cubic-bezier(.3,1.5,.5,1) var(--t) ${rounds} both}.eyes{transform-origin:100px 147px;transform:scaleY(var(--open))}.shut{opacity:calc(1 - var(--open))}
+.b{transform-origin:100px 152px;animation:b 5s ease-in-out ${(cycle * rounds) / 5} alternate}
 .pend{transform-origin:100px 124px;animation:p 1.6s ease-in-out ${Math.round((cycle * rounds) / 1.6)} alternate}
 @keyframes w{0%{transform:rotate(0)}9%,to{transform:rotate(180deg)}}@keyframes k{0%{transform:rotate(0)}9%,to{transform:rotate(-180deg)}}
-@keyframes wj{0%{transform:rotate(0)}9%,26%{transform:rotate(180deg)}35%,to{transform:rotate(360deg)}}@keyframes kj{0%{transform:rotate(0)}9%,26%{transform:rotate(-180deg)}35%,to{transform:rotate(-360deg)}}
-@keyframes no{0%,12%,22%,to{transform:none}13.500%,16.500%,19.500%{transform:translateX(-9px)}15%,18%,21%{transform:translateX(9px)}}
 @keyframes h{0%,30%,to{transform:none}3%{transform:rotate(4deg)}8%{transform:rotate(-3deg)}13%{transform:rotate(2deg)}18%{transform:rotate(-1.200deg)}23%{transform:rotate(.6deg)}}
-@keyframes p{0%{transform:rotate(5deg)}to{transform:rotate(-5deg)}}@keyframes f{to{transform:scale(.93,1.06)}}@keyframes b{0%{opacity:.6;transform:scale(.92)}}
+@keyframes p{0%{transform:rotate(5deg)}to{transform:rotate(-5deg)}}@keyframes r{0%{transform:rotate(var(--turn)) scale(var(--grow))}10%,to{transform:rotate(calc(var(--turn) + 90deg)) scale(var(--grow))}}@keyframes b{0%{opacity:.6;transform:scale(.92)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <defs>${used.map((c) => `<path id="${id(c)}" d="${letters[c][1]}"/>`).join('')}</defs>

@@ -23,11 +23,11 @@
       "digest": "sha256:a71eb0d449de0888149d60f3904dd66f66519f246655a966e4dbb4bd059dc5c6"
     },
     {
-      "name": "simple-server",
+      "name": "solos",
       "type": "archive",
-      "description": "Serve a single-page app or static site with simple-server, a zero-dependency Node static server (safe paths, brotli/gzip, ETags and typed caching, SPA fallback, Range requests, security headers, JSON routes, optional HTTPS, /api/health) and ship it as an installable PWA with a versioned service worker, all scoring 100/100/100/100 on Lighthouse. Use this whenever someone needs to serve a built SPA or static folder with Node and nothing to install, wants a static server \"without express\", needs SPA fallback / history-mode routing on a plain server, wants a service worker with precache, offline shell and an update prompt, wants an MCP endpoint so an agent can inspect a running site, or is working inside the hertonwork/server repository. Pairs with the minim-page and sscss skills for the page itself.",
-      "url": "/.well-known/agent-skills/simple-server.tar.gz",
-      "digest": "sha256:2349761aaeb9c9e2cde8d9a5d78e569ebc1ddb3bb3b9082394cf200ab1d39310"
+      "description": "Serve a single-page app or static site with solos, a zero-dependency Node static server (safe paths, brotli/gzip, ETags and typed caching, SPA fallback, Range requests, security headers, JSON routes, optional HTTPS, /api/health) and ship it as an installable PWA with a versioned service worker, all scoring 100/100/100/100 on Lighthouse. Use this whenever someone needs to serve a built SPA or static folder with Node and nothing to install, wants a static server \"without express\", needs SPA fallback / history-mode routing on a plain server, wants a service worker with precache, offline shell and an update prompt, wants an MCP endpoint so an agent can inspect a running site, or is working inside the hertonwork/solos repository. Pairs with the minim-page and sscss skills for the page itself.",
+      "url": "/.well-known/agent-skills/solos.tar.gz",
+      "digest": "sha256:4bd169abe8e9c44c048557463b2ce93e17a93435f52e846d6295696c7dfd03c0"
     },
     {
       "name": "sscss",

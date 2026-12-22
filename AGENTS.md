@@ -15,13 +15,13 @@ Read a skill's `SKILL.md` and `scripts/` before you install it, and get your use
 
 | Path | What | Edit? |
 |---|---|---|
-| `skills/minim-page`, `shader-hero`, `sscss`, `simple-server`, `rotor` | copies from their own repositories, listed in `skills.json` | at the source, or as a patch in `patches/`, then `node tools/sync-skills.mjs` |
+| `skills/minim-page`, `shader-hero`, `sscss`, `solos`, `rotor` | copies from their own repositories, listed in `skills.json` | at the source, or as a patch in `patches/`, then `node tools/sync-skills.mjs` |
 | `pages/<name>/` | one folder per page: `page.html` with `{{slots}}`, and `page.mjs` that fills them. The one named `home` in `site.json` is the front page | yes |
 | `site.json`, `prompt.txt`, `llms.template.txt` | name, addresses, the prompt people copy, the plain text guide | yes |
 | `llms.txt`, `public/` | built, with `/.well-known/agent-skills/` for installers | no, `npm run build` |
 | `measured.json` | Lighthouse results the page prints | no, `tools/measure.mjs` |
 | `.github/readme/` | the header of `README.md`, by day and by night, drawn by `tools/readme-art.mjs` from the page's own drawings | no, `npm run build` |
-| `vendor/server/` | the server from [hertonwork/server](https://github.com/hertonwork/server) | at the source |
+| `vendor/solos/` | the server from [hertonwork/solos](https://github.com/hertonwork/solos) | at the source |
 
 rotor, the animation library, lives in [hertonwork/rotor](https://github.com/hertonwork/rotor). The site builds with
 the one-file generator in `skills/rotor/scripts/rotor.mjs`, so a change to an effect lands there first, then here with

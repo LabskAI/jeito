@@ -8,8 +8,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
 export const palette = {
-  light: { ink: '#0c2b2e', mut: '#3f5a5c', bg: '#fff', sf: '#e8f0ee', sf2: '#cddcd9', acc: '#0f5a5e', acci: '#fff', wall: '#f2b430', wall2: '#dc9a14', rail: '#0f5a5e', rail2: '#0a4447', iron: '#12383b', straw: '#fff0bd', glass: '#fbe3a6', fire: '#0000', heart: '#0000', beam: '#0000', field: '#0f5a5e', dusk: '#0c2b2e', duskink: '#fbf0d0' },
-  dark: { ink: '#fbf0d0', mut: '#b7c9c3', bg: '#0a2023', sf: '#123639', sf2: '#1f4d50', acc: '#f2b430', acci: '#0c2b2e', wall: '#0d3437', wall2: '#08282a', rail: '#f2b430', rail2: '#b98112', iron: '#3d7276', straw: '#f3dc97', glass: '#ffd45e', fire: '#ff8a1f', heart: '#fff6cf', beam: '#f2b43099', field: '#0f5a5e', dusk: '#f2b430', duskink: '#0c2b2e' },
+  light: { ink: '#0c2b2e', mut: '#3f5a5c', bg: '#fff', sf: '#e8f0ee', sf2: '#cddcd9', acc: '#0f5a5e', acci: '#fff', wall: '#f2b430', wall2: '#dc9a14', rail: '#0f5a5e', rail2: '#0a4447', iron: '#12383b', straw: '#fff0bd', rays: '#b5301b', rays2: '#fff0bd', face: '#ffd95e', turn: '0deg', grow: '1', open: '1', beam: '#fff6cf', field: '#0f5a5e', dusk: '#0c2b2e', duskink: '#fbf0d0' },
+  dark: { ink: '#fbf0d0', mut: '#b7c9c3', bg: '#0a2023', sf: '#123639', sf2: '#1f4d50', acc: '#f2b430', acci: '#0c2b2e', wall: '#0d3437', wall2: '#08282a', rail: '#f2b430', rail2: '#b98112', iron: '#3d7276', straw: '#f3dc97', rays: '#8a5a1a', rays2: '#5d431b', face: '#bd8a35', turn: '-67.5deg', grow: '.8', open: '0', beam: '#f2b43033', field: '#0f5a5e', dusk: '#f2b430', duskink: '#0c2b2e' },
 };
 const vars = (o) => Object.entries(o).map(([k, v]) => `--${k}:${v}`).join(';');
 const lum = (h) => { const x = h.length === 4 ? [...h.slice(1)].map((c) => c + c) : h.slice(1).match(/../g); const [r, g, b] = x.map((c) => { const v = parseInt(c, 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
@@ -23,12 +23,12 @@ const projects = [
   { art: 'chair', name: 'minim', does: 'Builds the page itself: one HTML file that reacts to people, with no framework to load.', get: 'minim-page' },
   { art: 'broom', name: 'sscss', does: 'Styles it with tiny class names, then sweeps out every rule the page never used.', get: 'sscss' },
   { art: 'clock', name: 'rotor', does: 'Adds motion that helps people follow along, one effect at a time.', get: 'rotor' },
-  { art: 'lamp', name: 'server', does: 'Keeps the light on: one Node file sends the page to the browser, with nothing to install. Tap the lamp.', get: 'simple-server' },
+  { art: 'sun', name: 'solos', does: 'Keeps the light on: one Node file sends the page to the browser, with nothing to install. Tap the sun.', get: 'solos' },
 ];
 const pegs = (install) => projects.map((s, i) => {
   const thing = `<div class="ro-swing" style="animation-delay:${i * 90}ms">${art[s.art]}</div>`;
-  return `<li class="peg">${s.art === 'lamp'
-    ? `<button type="button" class="lampbtn" commandfor="root" command="--toggle" value="flip" aria-label="Switch between day and night"><div class="ro-glow" style="--ro-light:var(--beam)">${thing}</div></button>`
+  return `<li class="peg">${s.art === 'sun'
+    ? `<button type="button" class="sunbtn" commandfor="root" command="--toggle" value="flip" aria-label="Switch between day and night"><div class="ro-glow" style="--ro-light:var(--beam)">${thing}</div></button>`
     : thing}
 <div class="sy3 mt5"><h3><a class="nu ro-line" href="https://github.com/hertonwork/${s.name}">${s.name}</a></h3><p class="small">${s.does}</p><button type="button" class="get r an-fx" data-copy="${install} --skill ${s.get}"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for ${s.name}</span></button></div></li>`;
 }).join('\n');
@@ -116,7 +116,7 @@ export default function design({ brand, url, root, repo, install, prompt }) {
     letters: spans(brand),
     runTabs: ids.map((id) => `<label><input type="radio" name="run" value="${id}" data-command="change:--set" data-key="run"${id === 'clean' ? ' checked' : ''}>${runNames[id]}</label>`).join(''),
     runPanels: ids.map(panel).join('\n'),
-    method: m?.version ? `Lighthouse ${m.version}, phone settings, middle of ${m.times} runs on ${m.date}, on a test machine served by the server above. Your own numbers will differ a little.` : 'Not measured yet.',
+    method: m?.version ? `Lighthouse ${m.version}, phone settings, middle of ${m.times} runs on ${m.date}, on a test machine served by solos. Your own numbers will differ a little.` : 'Not measured yet.',
     habits: m?.runs?.photo ? `Fonts and a framework barely move the score, but they make the page ${Math.round(run('fonts').kb / c.kb)} and ${Math.round(run('framework').kb / c.kb)} times heavier. One big photo costs ${c.scores.performance - run('photo').scores.performance} points.` : '',
     steps: [
       step(1, 'write the state, then the HTML'),

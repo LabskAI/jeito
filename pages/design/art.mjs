@@ -14,16 +14,19 @@ export const chair = svg(`
 <g fill="var(--wood)"><path d="M36 190h10v104H36zM154 190h10v104h-10z"/><path d="M44 218h112v6H44zM44 252h112v6H44z"/></g>
 <path fill="#fff" opacity=".22" d="M51 18h3v146h-3zM140 18h3v146h-3zM36 194h3v100h-3zM154 194h3v100h-3z"/>`);
 
-export const lamp = svg(`
-<path class="sh" d="M112 44l48 50v138H70V94z"/>
-<circle cx="100" cy="21" r="15" fill="none" stroke="var(--iron)" stroke-width="5"/>
-<path fill="var(--iron)" d="M92 34h16l34 52H58z"/><path fill="#fff" opacity=".14" d="M92 34h6L74 86H58z"/>
-<path fill="var(--iron)" d="M54 86h92v9H54zM54 212h92v14H54z"/>
-<path class="glass" d="M62 95h76v117H62z"/>
-<path class="flame" d="M100 116c10 15 15 22 15 31a15 15 0 0 1-30 0c0-9 5-16 15-31z"/><path class="heart" d="M100 134c5 7 7 11 7 15a7 7 0 0 1-14 0c0-4 2-8 7-15z"/>
-<path fill="#fff" d="M91 164h18v48H91z"/><path fill="#d9e2dd" d="M103 164h6v48h-6z"/><path stroke="var(--iron)" stroke-width="2" d="M100 157v8"/>
-<path fill="var(--iron)" d="M60 95h5v117h-5zM135 95h5v117h-5zM98.500 95h3v20h-3zM62 150h76v3H62z"/>
-<path fill="#fff" opacity=".35" d="M69 101h7v45h-7z"/>`);
+// The sun is awake by day and asleep by night. The page's colors carry the state: --rays, --rays2, --face, --turn, --open
+// (1 awake, 0 asleep). Its rays, and their shadow, turn behind the strap it hangs from.
+const long = range(8).map((i) => `<path d="M88 104L100 56l12 48z" transform="rotate(${i * 45} 100 152)"/>`).join('');
+const wavy = range(8).map((i) => `<path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(${i * 45 + 22.5} 100 152)"/>`).join('');
+export const sun = svg(`
+<g class="sh"><path d="M97 34h6v72h-6z"/><g class="rays">${long}${wavy}</g><circle cx="100" cy="152" r="52"/></g>
+<g class="rays"><g fill="var(--rays2)">${wavy}</g><g fill="var(--rays)">${long}</g></g>
+<circle cx="100" cy="21" r="15" fill="none" stroke="var(--iron)" stroke-width="5"/><path fill="var(--iron)" d="M97 34h6v72h-6z"/>
+<circle cx="100" cy="152" r="52" fill="var(--iron)"/><circle class="face" cx="100" cy="152" r="46"/>
+<path fill="#fff" opacity=".4" d="M60 146a40 40 0 0 1 27-32l2 5a36 36 0 0 0-24 28z"/>
+<g fill="var(--red)" opacity=".55"><circle cx="73" cy="162" r="7"/><circle cx="127" cy="162" r="7"/></g>
+<g fill="none" stroke="#0c2b2e" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path class="shut" d="M76 146q7 7 14 0M110 146q7 7 14 0"/><path d="M75 134q8-6 16-1M109 133q8-5 16 1M100 144l-4 15h7M86 170q14 11 28 0"/></g>
+<g class="eyes" fill="#0c2b2e"><circle cx="83" cy="147" r="5"/><circle cx="117" cy="147" r="5"/></g>`);
 
 export const broom = svg(`
 <path class="sh" d="M106 20h9v140l14 14 38 122H58l38-122 10-14z"/>

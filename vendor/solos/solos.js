@@ -1,6 +1,6 @@
-// simple-server: a static server for a single-page app, with nothing to install.
+// solos: a static server for a single-page app, with nothing to install.
 //
-//   import { createServer } from './lib/simple-server.js';
+//   import { createServer } from './lib/solos.js';
 //   createServer({ publicDir: 'public' }).listen(2211);
 //
 // What it does, and why:

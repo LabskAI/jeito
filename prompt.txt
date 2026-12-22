@@ -3,4 +3,4 @@ Set up the jeito skills from https://github.com/LabskAI/jeito in this project. T
 1. List them: npx skills add LabskAI/jeito --list
 2. Read each one's SKILL.md and scripts in the repo's skills folder, and run any checks you normally run on a new skill. Tell me what each one does and what its scripts can touch.
 3. When I say go, install them: npx skills add LabskAI/jeito --skill '*'
-4. Then ask me what page I need. Build it with minim and style it with sscss. Add rotor where motion helps, and use server to serve it.
+4. Then ask me what page I need. Build it with minim and style it with sscss. Add rotor where motion helps, and use solos to serve it.

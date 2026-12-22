@@ -13,7 +13,7 @@
       "type": "archive",
       "description": "Add motion to a web page without weighing it down: headline words that rise, lists that cascade, panels that tilt up on scroll, sliding tabs, growing charts, typing text, copy buttons that turn into a tick. One class per effect, and a generator that writes only the CSS and script the page uses. Use this when someone asks for animation, scroll effects, transitions or micro-interactions on any HTML page that must stay fast, work without a framework, and respect reduced motion.",
       "url": "/.well-known/agent-skills/rotor.tar.gz",
-      "digest": "sha256:95414b1b89169b39caa857a49218b7f0cc79b679fd892b54700ff7ab3eff1893"
+      "digest": "sha256:35fb4c2dfd12cb165e7c39af613bbc0358010baa7d076055becb86e2ed0980c5"
     },
     {
       "name": "shader-hero",

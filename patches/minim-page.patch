@@ -11,7 +11,7 @@
  ---
  
  # minim page
-@@ -136,7 +140,8 @@
+@@ -137,7 +141,8 @@
  
  ```bash
  node <skill>/scripts/check.mjs page.html            # static preflight: the rules above, in seconds
@@ -45,7 +45,7 @@
  const html = await readFile(file, 'utf8');
  const problems = [], notes = [];
  const fail = (m) => problems.push(m);
-@@ -100,13 +99,9 @@
+@@ -100,14 +99,10 @@
  
  // --- sscss: the generated block must match the markup (classes change → run scripts/sscss.mjs page.html --write) ---
  if (has(/<style data-sscss>/)) {
@@ -54,15 +54,17 @@
 -  try {
 -    const fresh = execFileSync('node', [gen, file], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 -    const current = (html.match(/<style data-sscss>([^<]*)<\/style>/) || [])[1] || '';
--    if (fresh !== current) fail(`<style data-sscss> is stale — run node scripts/sscss.mjs ${path.basename(file)} --write after editing classes`);
+-    const bare = (css) => css.replace(/^\/\*![^*]*\*\//, '');   // without the comment that says where it came from
+-    if (bare(fresh) !== bare(current)) fail(`<style data-sscss> is stale — run node scripts/sscss.mjs ${path.basename(file)} --write after editing classes`);
 -  } catch (e) { notes.push(`could not verify the sscss block (${e.message.split('\n')[0]})`); }
++  const bare = (css) => css.replace(/^\/\*![^*]*\*\//, '');   // without the comment that says where it came from
 +  const fresh = cssFor([...classesIn(html)]).css;
 +  const current = (html.match(/<style data-sscss>([^<]*)<\/style>/) || [])[1] || '';
-+  if (fresh !== current) fail(`<style data-sscss> is stale — run node scripts/sscss.mjs ${path.basename(file)} --write after editing classes`);
++  if (bare(fresh) !== bare(current)) fail(`<style data-sscss> is stale — run node scripts/sscss.mjs ${path.basename(file)} --write after editing classes`);
    const own = new Set([...html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<style(?![^>]*data-sscss)[^>]*>([\s\S]*?)<\/style>/g)].flatMap((m) => [...m[1].matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((x) => x[1])));
    const rules = new Set([...((html.match(/<style data-sscss>([^<]*)<\/style>/) || [])[1] || '').matchAll(/\.((?:\\.|[\w-])+)[{:>]/g)].map((m) => m[1].replace(/\\(.)/g, '$1')));
    const used = new Set([...body.matchAll(/<[a-zA-Z][^>]*>/g)].flatMap((t) => [...t[0].matchAll(/(?<![\w-])class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/).filter(Boolean))));
-@@ -126,33 +121,15 @@
+@@ -127,33 +122,15 @@
  for (const n of notes) console.log(`  note  ${n}`);
  if (!problems.length) console.log('  ok    no blocking problems');
  

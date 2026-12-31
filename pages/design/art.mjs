@@ -1,4 +1,4 @@
-// The four things on the rail. Each hangs from (100, 0) in a 200 x 300 box; light comes from the left.
+// The five things on the rail. Each hangs from (100, 0) in a 200 x 300 box; light comes from the left.
 const svg = (inner) => `<svg viewBox="0 0 200 300" aria-hidden="true" focusable="false">${inner}</svg>`;
 const range = (n) => Array.from({ length: n }, (_, i) => i);
 
@@ -48,3 +48,20 @@ export const clock = svg(`
 <path fill="var(--iron)" d="M76 124h48v114H76z"/>
 <g class="pend"><path stroke="var(--brass)" stroke-width="3" d="M100 124v78"/><circle cx="100" cy="208" r="14" fill="var(--brass)"/><circle cx="96" cy="204" r="5" fill="#fff" opacity=".6"/></g>
 <path fill="#fff" opacity=".18" d="M54 18h5v90h-5zM64 114h4v136h-4z"/>`);
+
+// The keeper: a lighthouse keeper with a radar screen for a face, drawn around (540, 500). The same drawing as on
+// radar.herton.work (docs/house.mjs in hertonwork/minim has it too).
+const dot = (x, y, r, fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const beard = [[362, 560, 52], [382, 628, 56], [434, 682, 58], [502, 712, 60], [578, 712, 60], [646, 682, 58], [698, 628, 56], [718, 560, 52]];
+const cap = 'M390 332q-46-92 40-104q110-26 220 0q86 12 40 104z', peak = 'M382 348q158-60 316 0q-20 40-158 34t-158-34z';
+const small = (s) => `<g transform="translate(100 2) scale(.42) translate(-540 -122)">${s}</g>`;
+const eye = (x) => `${dot(x, 476, 40, '#fffdf7')}${dot(x, 476, 20, '#0c2b2e')}${dot(x - 7, 468, 6, '#fff')}`;
+export const keeper = svg(`
+<g class="sh">${small(`${beard.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}<circle cx="540" cy="500" r="196"/><path d="M533 122h14v110h-14z${cap}${peak}"/>`)}</g>
+${small(`<path fill="var(--iron)" d="M533 122h14v110h-14z"/>${beard.map(([x, y, r], i) => dot(x, y, r, i % 2 ? '#fffdf7' : '#fbf0d0')).join('')}
+${dot(540, 500, 196, '#d8981f')}${dot(540, 500, 186, '#f2b430')}${dot(540, 500, 172, '#0c2b2e')}${dot(540, 500, 166, '#0f5a4a')}
+<g fill="none" stroke="#8fe3b0" stroke-width="4" opacity=".45"><circle cx="540" cy="500" r="56"/><circle cx="540" cy="500" r="112"/><circle cx="540" cy="500" r="162"/><path d="M374 500h332M540 334v332"/></g>
+${dot(428, 574, 9, '#8fe3b0')}${dot(412, 448, 7, '#8fe3b0')}${eye(490)}${eye(586)}
+<path fill="#0c2b2e" stroke="#0c2b2e" stroke-width="9" stroke-linejoin="round" d="M492 548q48 74 96 0z"/><path fill="#b5301b" d="M521 575q19-15 38 0q-19 17-38 0z"/>
+<path fill="#1f3f6e" d="${cap}"/><path fill="#f2b430" d="M390 310q150-46 300 0v40q-150-46-300 0z"/><path fill="#0c2b2e" d="${peak}"/>
+<path fill="none" stroke="#f2b430" stroke-width="6" stroke-linecap="round" d="M540 238v32M530 248h20M521 257q4 18 19 18t19-18"/>`)}`);

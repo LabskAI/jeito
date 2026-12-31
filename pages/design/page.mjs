@@ -18,19 +18,22 @@ export const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => 
 const tick = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l4 4 8-10"/></svg>';
 const copyicon = `<span class="ro-swap" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 4V3H3v10h1"/></svg>${tick}</span>`;
 
-// One thing for each project. `get` is the name its skill installs under.
+// One thing for each project. `get` is the name its skill installs under. radar has no skill to install: it works on its page.
 const projects = [
   { art: 'chair', name: 'minim', does: 'Builds the page itself: one HTML file that reacts to people, with no framework to load.', get: 'minim-page' },
   { art: 'broom', name: 'sscss', does: 'Styles it with tiny class names, then sweeps out every rule the page never used.', get: 'sscss' },
   { art: 'clock', name: 'rotor', does: 'Adds motion that helps people follow along, one effect at a time.', get: 'rotor' },
   { art: 'sun', name: 'solos', does: 'Keeps the light on: one Node file sends the page to the browser, with nothing to install. Tap the sun.', get: 'solos' },
+  { art: 'keeper', name: 'radar', does: 'Reads a skill before your agent does, and shows you the lines that matter. Try it on a GitHub link.', at: 'https://radar.herton.work/' },
 ];
 const pegs = (install) => projects.map((s, i) => {
   const thing = `<div class="ro-swing" style="animation-delay:${i * 90}ms">${art[s.art]}</div>`;
   return `<li class="peg">${s.art === 'sun'
     ? `<button type="button" class="sunbtn" commandfor="root" command="--toggle" value="flip" aria-label="Switch between day and night"><div class="ro-glow" style="--ro-light:var(--beam)">${thing}</div></button>`
     : thing}
-<div class="sy3 mt5"><h3><a class="nu ro-line" href="https://github.com/hertonwork/${s.name}">${s.name}</a></h3><p class="small">${s.does}</p><button type="button" class="get r an-fx" data-copy="${install} --skill ${s.get}"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for ${s.name}</span></button></div></li>`;
+<div class="sy3 mt5"><h3><a class="nu ro-line" href="${s.at ?? `https://github.com/hertonwork/${s.name}`}">${s.name}</a></h3><p class="small">${s.does}</p>${s.get
+    ? `<button type="button" class="get r an-fx" data-copy="${install} --skill ${s.get}"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for ${s.name}</span></button>`
+    : `<a class="get nu r an-fx" href="${s.at}">Check a skill</a>`}</div></li>`;
 }).join('\n');
 
 // A small live specimen of every effect. The whole card takes the pointer and data-play says what it does with it:
@@ -78,7 +81,7 @@ const drawers = [
   ['Why are there no web fonts?', 'Each one is another download before people can read. The typeface already on the device is good, and set large and tight it has plenty of character.'],
   ['What happens for people who turn motion off?', 'They get the finished page at once. Every effect starts from its finished state, so nothing goes missing without it, or without JavaScript.'],
   ['Can I use just one of them?', 'Yes. Each skill works alone, on a page you already have, in PHP, Rails, Django or plain HTML.'],
-  ['What does it cost?', 'Nothing. All of it is open source, under the MIT license.'],
+  ['What does it cost?', 'Nothing. The skills are open source, under the MIT license.'],
 ].map(([q, a]) => `<details name="q"><summary>${q}</summary><p>${a}</p></details>`).join('\n');
 
 const runNames = { clean: 'This page', fonts: 'Web fonts', framework: 'A framework for motion', photo: 'One big photo', grey: 'Pale grey text' };

@@ -1,15 +1,15 @@
 // Draws the header of README.md, by day and by night, into .github/readme/. npm run build runs it.
 // The things on the rail and their colors are the site's own, from pages/design/. The letters are outlines of Inter
 // Display ExtraBold (SIL Open Font License), so the picture is the same on every machine and loads nothing else.
-// Each name turns half way round while its letters stay upright. All four are palindromes, so they come out as
+// Each name turns half way round while its letters stay upright. All five are palindromes, so they come out as
 // they went in.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import * as art from '../pages/design/art.mjs';
 import { palette } from '../pages/design/page.mjs';
 
-const things = [['minim', art.chair], ['sscss', art.broom], ['rotor', art.clock], ['solos', art.sun]];
+const things = [['minim', art.chair], ['sscss', art.broom], ['rotor', art.clock], ['solos', art.sun], ['radar', art.keeper]];
 const headline = 'Beautiful pages, built to be used.';
-const W = 1280, H = 680, rail = 170, column = 296, big = 78, name = 62, thing = 1.06;
+const W = 1280, H = 680, rail = 170, column = 246, big = 78, name = 62, thing = 1.06;
 const cycle = 10, rounds = 6; // it plays for a minute, then rests
 
 // letter: [advance, outline], 1000 to the em, with the baseline at 0

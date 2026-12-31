@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#f2b430" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0c2b2e" media="(prefers-color-scheme:dark)">
 <title>jeito: design skills for coding agents</title>
-<meta name="description" content="Four open source projects that teach a coding agent to build pages people enjoy and can use: one file, no framework, no web fonts, motion included.">
+<meta name="description" content="Four open source projects that teach a coding agent to build pages people enjoy and can use, and one that checks a skill before you install it.">
 <link rel="canonical" href="https://jeito.dev/">
 <meta property="og:title" content="jeito: design skills for coding agents">
-<meta property="og:description" content="Beautiful pages, built to be used. Four open source projects by Herton Fontineli.">
+<meta property="og:description" content="Beautiful pages, built to be used. Five projects by Herton Fontineli.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2b430'/%3E%3Cpath d='M0 14h64v12H0z' fill='%230f5a5e'/%3E%3Ccircle cx='32' cy='20' r='9' fill='%23b5301b'/%3E%3Cpath d='M25 34h14v22H25z' fill='%230c2b2e'/%3E%3C/svg%3E">
 <style data-sscss>/*! sscss herton.work */*,::before,::after{box-sizing:border-box;border:0 solid}body{margin:0;font:16px/1.5 ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--ink)}img,svg{max-width:100%;height:auto}:root{--ink:#0b0f14;--mut:#4b5563;--bg:#fff;--sf:#f2f4f7;--sf2:#dfe3e9;--acc:#1a7a37;--acci:#fff;--r:8px}@media(prefers-color-scheme:dark){:root{--ink:#e6edf3;--mut:#9ca3af;--bg:#0d1117;--sf:#161b22;--sf2:#2a313b;--acc:#3fb950;--acci:#0d1117}}.abs{position:absolute}.ac{align-items:center}.an-fx{transition:background .15s,transform .12s,color .15s}.an-fx:active{transform:scale(.97)}.an-grow{width:calc(var(--pct,0)*1%);transition:width .45s cubic-bezier(.2,.8,.2,1)}.b{font-weight:700}.ba{background:var(--acc)}.bd2{border:2px solid var(--acc)}.bk{display:block}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.cm{color:var(--mut)}.f{display:flex}.g2{gap:0.5rem}.g3{gap:0.75rem}.g5{gap:1.5rem}.g6{gap:2rem}.g7{gap:3rem}.gr{display:grid}.gr>*{min-width:0}.hd{display:none}.hf{height:100%}.jb{justify-content:space-between}.md{font-weight:500}.mt1{margin-top:0.25rem}.mt4{margin-top:1rem}.mt5{margin-top:1.5rem}.mx{margin-inline:auto}.nu{text-decoration:none}.nw{white-space:nowrap}.oh{overflow:hidden}.pb4{padding-bottom:1rem}.pb7{padding-bottom:3rem}.pb8{padding-bottom:4rem}.pb9{padding-bottom:6rem}.pt7{padding-top:3rem}.pt9{padding-top:6rem}.px4{padding-inline:1rem}.px5{padding-inline:1.5rem}.py2{padding-block:0.5rem}.py4{padding-block:1rem}.r{border-radius:var(--r)}.rel{position:relative}.rp{border-radius:999px}.sb{font-weight:600}.sh{box-shadow:0 24px 60px rgb(0 0 0/.3)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sy3>*+*{margin-top:0.75rem}.sy4>*+*{margin-top:1rem}.sy5>*+*{margin-top:1.5rem}.sy7>*+*{margin-top:3rem}.sy8>*+*{margin-top:4rem}.t1{font-size:0.875rem;line-height:1.5}.t4{font-size:1.25rem;line-height:1.5}.tn{font-variant-numeric:tabular-nums}.wf{width:100%}.x{flex:1}@media(min-width:768px){.m-c2{grid-template-columns:repeat(2,minmax(0,1fr))}.m-ib{display:inline-block}}@media(min-width:1024px){.l-c2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}[hidden]{display:none!important}</style>
 <style>
@@ -40,7 +40,7 @@ code,pre,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 /* the rail */
 .rail{position:relative;padding-top:0}
 .rail::before{content:"";position:absolute;inset:0 0 auto;height:34px;background:linear-gradient(var(--rail) 82%,var(--rail2) 0);box-shadow:0 7px 0 var(--wall2)}
-.pegs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);position:relative}
+.pegs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,28px);position:relative}
 .peg{position:relative;padding-top:15px}
 .peg::before{content:"";position:absolute;left:50%;top:4px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff6 0 18%,#0000 20%),var(--red);box-shadow:4px 5px 0 var(--rail2);z-index:1}
 .peg svg{display:block;width:min(100%,236px);margin:auto;overflow:visible}
@@ -110,7 +110,7 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 @supports(interpolate-size:allow-keywords){details{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;transition:height .4s cubic-bezier(.2,.8,.2,1),content-visibility .4s allow-discrete}details[open]::details-content{height:auto}}
 .giant{font-weight:800;font-size:40vw;letter-spacing:-.04em;line-height:1.12;padding:0 0 .1em .06em;white-space:nowrap;margin:0;max-width:none;text-align:center}
 @media(max-width:767px){
-.peglist{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.pegs{grid-template-columns:repeat(4,66vw);width:max-content;padding-inline:18px;gap:22px}.peg{scroll-snap-align:center}
+.peglist{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.pegs{grid-template-columns:repeat(5,66vw);width:max-content;padding-inline:18px;gap:22px}.peg{scroll-snap-align:center}
 .scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.score{grid-template-rows:96px auto}.chest{display:grid}}
 </style>
 <script type="application/json" data-state="app" data-root="root">{"flip":false,"run":"clean","is":{"clean":true},"pick":{"ro-words":true,"ro-letters":false,"ro-show":true,"ro-cascade":false,"ro-pop":false,"ro-tilt":false,"ro-flood":false,"ro-wipe":false,"ro-tabs":false,"ro-swap":true,"ro-bars":false,"ro-draw":false,"ro-fill":false,"ro-type":false,"ro-spin":false,"ro-flip":false,"ro-glow":false,"ro-nav":false,"ro-swing":true,"ro-arrow":false,"ro-line":false},"count":4,"kb":"2.2","pct":25}</script>
@@ -129,7 +129,7 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 <section class="wall oh" data-tone="wall">
 <div class="wrap mx gr g6 head pt7 pb7">
 <h1 class="ro-words"><span>Beautiful</span> <span>pages,</span> <span>built</span> <span>to</span> <span>be</span> <span>used.</span></h1>
-<div class="sy5"><p class="lead">Four open source projects for coding agents. They hang here until yours needs one, and the page it builds is a single file that opens fast.</p>
+<div class="sy5"><p class="lead">Five projects for coding agents. They hang here until yours needs one, and the page it builds is a single file that opens fast.</p>
 <button type="button" class="cmd r px5 an-fx" data-copy="npx skills add LabskAI/jeito"><span class="sr">Copy: </span><span>npx skills add LabskAI/jeito</span><span class="ro-swap" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 4V3H3v10h1"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l4 4 8-10"/></svg></span></button>
 <p><a href="#agent" class="sb">Or hand your agent a prompt</a></p>
 <p class="small"><b lang="pt-BR">Jeito</b> (ZHAY-too) is Portuguese for a knack: the clever, practical way to get something done.</p></div>
@@ -177,7 +177,17 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 <g fill="var(--red)" opacity=".55"><circle cx="73" cy="162" r="7"/><circle cx="127" cy="162" r="7"/></g>
 <g fill="none" stroke="#0c2b2e" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path class="shut" d="M76 146q7 7 14 0M110 146q7 7 14 0"/><path d="M75 134q8-6 16-1M109 133q8-5 16 1M100 144l-4 15h7M86 170q14 11 28 0"/></g>
 <g class="eyes" fill="#0c2b2e"><circle cx="83" cy="147" r="5"/><circle cx="117" cy="147" r="5"/></g></svg></div></div></button>
-<div class="sy3 mt5"><h3><a class="nu ro-line" href="https://github.com/hertonwork/solos">solos</a></h3><p class="small">Keeps the light on: one Node file sends the page to the browser, with nothing to install. Tap the sun.</p><button type="button" class="get r an-fx" data-copy="npx skills add LabskAI/jeito --skill solos"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for solos</span></button></div></li></ul></div></div>
+<div class="sy3 mt5"><h3><a class="nu ro-line" href="https://github.com/hertonwork/solos">solos</a></h3><p class="small">Keeps the light on: one Node file sends the page to the browser, with nothing to install. Tap the sun.</p><button type="button" class="get r an-fx" data-copy="npx skills add LabskAI/jeito --skill solos"><span class="ro-swap"><span>Copy install</span><span>Copied</span></span><span class="sr"> for solos</span></button></div></li>
+<li class="peg"><div class="ro-swing" style="animation-delay:360ms"><svg viewBox="0 0 200 300" aria-hidden="true" focusable="false">
+<g class="sh"><g transform="translate(100 2) scale(.42) translate(-540 -122)"><circle cx="362" cy="560" r="52"/><circle cx="382" cy="628" r="56"/><circle cx="434" cy="682" r="58"/><circle cx="502" cy="712" r="60"/><circle cx="578" cy="712" r="60"/><circle cx="646" cy="682" r="58"/><circle cx="698" cy="628" r="56"/><circle cx="718" cy="560" r="52"/><circle cx="540" cy="500" r="196"/><path d="M533 122h14v110h-14zM390 332q-46-92 40-104q110-26 220 0q86 12 40 104zM382 348q158-60 316 0q-20 40-158 34t-158-34z"/></g></g>
+<g transform="translate(100 2) scale(.42) translate(-540 -122)"><path fill="var(--iron)" d="M533 122h14v110h-14z"/><circle cx="362" cy="560" r="52" fill="#fbf0d0"/><circle cx="382" cy="628" r="56" fill="#fffdf7"/><circle cx="434" cy="682" r="58" fill="#fbf0d0"/><circle cx="502" cy="712" r="60" fill="#fffdf7"/><circle cx="578" cy="712" r="60" fill="#fbf0d0"/><circle cx="646" cy="682" r="58" fill="#fffdf7"/><circle cx="698" cy="628" r="56" fill="#fbf0d0"/><circle cx="718" cy="560" r="52" fill="#fffdf7"/>
+<circle cx="540" cy="500" r="196" fill="#d8981f"/><circle cx="540" cy="500" r="186" fill="#f2b430"/><circle cx="540" cy="500" r="172" fill="#0c2b2e"/><circle cx="540" cy="500" r="166" fill="#0f5a4a"/>
+<g fill="none" stroke="#8fe3b0" stroke-width="4" opacity=".45"><circle cx="540" cy="500" r="56"/><circle cx="540" cy="500" r="112"/><circle cx="540" cy="500" r="162"/><path d="M374 500h332M540 334v332"/></g>
+<circle cx="428" cy="574" r="9" fill="#8fe3b0"/><circle cx="412" cy="448" r="7" fill="#8fe3b0"/><circle cx="490" cy="476" r="40" fill="#fffdf7"/><circle cx="490" cy="476" r="20" fill="#0c2b2e"/><circle cx="483" cy="468" r="6" fill="#fff"/><circle cx="586" cy="476" r="40" fill="#fffdf7"/><circle cx="586" cy="476" r="20" fill="#0c2b2e"/><circle cx="579" cy="468" r="6" fill="#fff"/>
+<path fill="#0c2b2e" stroke="#0c2b2e" stroke-width="9" stroke-linejoin="round" d="M492 548q48 74 96 0z"/><path fill="#b5301b" d="M521 575q19-15 38 0q-19 17-38 0z"/>
+<path fill="#1f3f6e" d="M390 332q-46-92 40-104q110-26 220 0q86 12 40 104z"/><path fill="#f2b430" d="M390 310q150-46 300 0v40q-150-46-300 0z"/><path fill="#0c2b2e" d="M382 348q158-60 316 0q-20 40-158 34t-158-34z"/>
+<path fill="none" stroke="#f2b430" stroke-width="6" stroke-linecap="round" d="M540 238v32M530 248h20M521 257q4 18 19 18t19-18"/></g></svg></div>
+<div class="sy3 mt5"><h3><a class="nu ro-line" href="https://radar.herton.work/">radar</a></h3><p class="small">Reads a skill before your agent does, and shows you the lines that matter. Try it on a GitHub link.</p><a class="get nu r an-fx" href="https://radar.herton.work/">Check a skill</a></div></li></ul></div></div>
 </section>
 
 <section class="sec" id="agent" data-tone="plain">
@@ -305,7 +315,7 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 <details name="q"><summary>Why are there no web fonts?</summary><p>Each one is another download before people can read. The typeface already on the device is good, and set large and tight it has plenty of character.</p></details>
 <details name="q"><summary>What happens for people who turn motion off?</summary><p>They get the finished page at once. Every effect starts from its finished state, so nothing goes missing without it, or without JavaScript.</p></details>
 <details name="q"><summary>Can I use just one of them?</summary><p>Yes. Each skill works alone, on a page you already have, in PHP, Rails, Django or plain HTML.</p></details>
-<details name="q"><summary>What does it cost?</summary><p>Nothing. All of it is open source, under the MIT license.</p></details></div>
+<details name="q"><summary>What does it cost?</summary><p>Nothing. The skills are open source, under the MIT license.</p></details></div>
 </div>
 </section>
 </main>
@@ -316,7 +326,8 @@ details p{margin:0 10px 10px;padding:1.1rem 1.2rem;background:#fff;color:#0c2b2e
 <button type="button" class="cmd r px5 an-fx" data-copy="npx skills add LabskAI/jeito"><span class="sr">Copy: </span><span>npx skills add LabskAI/jeito</span><span class="ro-swap" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 4V3H3v10h1"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l4 4 8-10"/></svg></span></button></div>
 <ul class="gr g3 c2 md">
 <li><a class="ro-line" href="https://minim.herton.work/">minim</a></li><li><a class="ro-line" href="https://sscss.herton.work/">sscss</a></li>
-<li><a class="ro-line" href="https://solos.herton.work/">solos</a></li><li><a class="ro-line" href="https://github.com/LabskAI/jeito">GitHub</a></li></ul>
+<li><a class="ro-line" href="https://rotor.herton.work/">rotor</a></li><li><a class="ro-line" href="https://solos.herton.work/">solos</a></li>
+<li><a class="ro-line" href="https://radar.herton.work/">radar</a></li><li><a class="ro-line" href="https://github.com/LabskAI/jeito">GitHub</a></li></ul>
 </div>
 <p class="wrap mx small pb7" style="max-width:none">Designed and built by <a href="https://github.com/hertonwork">Herton Fontineli</a>. <a href="https://github.com/LabskAI/jeito">Open source</a>.</p>
 <p class="giant ro-letters" aria-hidden="true"><span>j</span><span>e</span><span>i</span><span>t</span><span>o</span></p>

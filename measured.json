@@ -76,7 +76,7 @@
   "build": {
     "sscss": "sscss: 2293 B of CSS",
     "rotor": "rotor: 21 effects, 6767 B",
-    "html": 66606
+    "html": 69503
   },
   "version": "13.9.1",
   "desktop": {

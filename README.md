@@ -2,14 +2,14 @@
   <a href="https://jeito.dev/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/readme/night.svg">
-      <img src=".github/readme/day.svg" width="100%" alt="Beautiful pages, built to be used. Four things hang on a rail: a chair named minim, a broom named sscss, a clock named rotor and a sun named solos.">
+      <img src=".github/readme/day.svg" width="100%" alt="Beautiful pages, built to be used. Five things hang on a rail: a chair named minim, a broom named sscss, a clock named rotor, a sun named solos and a lighthouse keeper named radar.">
     </picture>
   </a>
 </p>
 
 # jeito
 
-**Four palindromes on a rail.** Small open source projects that teach your coding agent to build web pages people enjoy and can use: one HTML file, no framework, no web fonts, motion included.
+**Five palindromes on a rail.** Four small open source projects teach your coding agent to build web pages people enjoy and can use: one HTML file, no framework, no web fonts, motion included. The fifth checks a skill before your agent reads it.
 
 ```sh
 npx skills add LabskAI/jeito
@@ -25,6 +25,7 @@ npx skills add LabskAI/jeito
 | **[sscss](https://sscss.herton.work/)**<br><sub>300 B core</sub> | **The broom.** It styles the page with tiny class names, then sweeps out every rule the page never used. |
 | **[rotor](https://github.com/hertonwork/rotor)**<br><sub>21 effects, 2.6 KB</sub> | **The clock.** It adds motion that helps people follow along, one effect at a time. |
 | **[solos](https://solos.herton.work/)**<br><sub>0 dependencies</sub> | **The sun.** It keeps the light on: one Node file sends the page to the browser, with nothing to install. |
+| **[radar](https://radar.herton.work/)**<br><sub>works on its page</sub> | **The keeper.** It reads a skill before your agent does, and shows you the lines that matter. Give it a public GitHub link. |
 
 Every name reads the same backwards. Go on, check.
 
@@ -66,4 +67,4 @@ The instructions also name commands that do reach the network when you or your a
 
 [AGENTS.md](AGENTS.md) has the layout and the commands. The site in `public/` is one file, and every score on it comes from `tools/measure.mjs`.
 
-By [Herton Fontineli](https://herton.work/). All of it is open source under the [MIT license](LICENSE).
+By [Herton Fontineli](https://herton.work/). Everything in this repository is open source under the [MIT license](LICENSE).

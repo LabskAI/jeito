@@ -29,6 +29,10 @@ Needs Node 20 or newer. The scripts read and write the page you point them at an
 - A moving background behind a hero: shader-hero.
 - Serving the result with Node: solos.
 
+## Check a skill first
+
+radar reads a skill before an agent does, and shows the lines that matter. It works in the browser at https://radar.herton.work/, for a public GitHub link or a skill that a person pastes. It can't promise that a skill is safe.
+
 ## Prompt for a person to paste into an agent
 
 ```
